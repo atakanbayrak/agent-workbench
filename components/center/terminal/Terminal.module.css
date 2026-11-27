@@ -1,0 +1,23 @@
+/* bottom tool-window stripe (always visible) */
+.stripe {
+  flex: none; display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px;
+  background: var(--panel); border-top: 1px solid var(--border);
+}
+.stripeActive { border-radius: 4px; background: var(--border-strong); }
+
+/* resizable terminal panel */
+.panel {
+  flex: none; position: relative; display: flex; flex-direction: column; min-height: 120px;
+  background: var(--bg); border-top: 1px solid var(--border);
+}
+.panel[hidden] { display: none; }
+.resizer { position: absolute; top: -3px; left: 0; right: 0; height: 6px; cursor: row-resize; z-index: 1; }
+.resizer:hover { background: var(--accent-2); opacity: 0.6; }
+.panelHead { flex: none; display: flex; align-items: center; gap: 8px; padding: 2px 6px 2px 12px; border-bottom: 1px solid var(--border); }
+.panelTitle { font-size: 12px; font-weight: 600; }
+.status { font-size: 11px; color: var(--muted); }
+.connected { color: var(--ok-text); }
+.error { color: var(--bad-text); }
+
+.xterm { flex: 1; min-height: 0; padding: 4px 0 0 8px; overflow: hidden; }
+.xterm :global(.xterm-viewport) { background-color: var(--bg) !important; }

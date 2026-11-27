@@ -1,0 +1,3 @@
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; flex: none; }
+.ok { background: var(--ok); }
+.off { background: var(--idle); }

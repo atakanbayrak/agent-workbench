@@ -1,0 +1,8 @@
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.columns { display: flex; flex-wrap: wrap; flex: 1; min-height: 0; }
+
+/* full-height 3-column layout on wide screens; columns stack on narrow ones */
+@media (min-width: 1140px) {
+  .app { height: 100vh; }
+  .columns { flex-wrap: nowrap; overflow: hidden; }
+}

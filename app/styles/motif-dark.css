@@ -1,0 +1,96 @@
+/*
+ * Motif UI ships a light default theme. This maps its semantic tokens to the
+ * IntelliJ New UI dark palette used by the app (see design/Main.dc.html).
+ * Loaded after @motif-ui/react/themes/default-theme.css.
+ */
+:root {
+  /* surfaces */
+  --theme-color-surface-base-bg-light: #2b2d30;
+  --theme-color-surface-base-global-light: #2b2d30;
+  --theme-color-surface-base-base1: #26272a;
+  --theme-color-surface-base-base2: #232427;
+  --theme-color-surface-base-base3: #2b2d30;
+  --theme-color-surface-base-base4: #313236;
+  --theme-color-surface-base-base5: #393b40;
+  --theme-color-surface-base-base6: #313338;
+  --theme-color-surface-base-base7: #393b40;
+  --theme-color-surface-base-base8: #4e5157;
+
+  --theme-color-surface-light-default: #393b40;
+  --theme-color-surface-light-hover: #43454a;
+  --theme-color-surface-light-active: #4e5157;
+  --theme-color-surface-light-disabled: #2b2d30;
+  --theme-color-surface-light-negative: #2b2d30;
+
+  --theme-color-surface-primary-default: #3574f0;
+  --theme-color-surface-primary-hover: #4682f5;
+  --theme-color-surface-primary-active: #2f65d4;
+  --theme-color-surface-primary-disabled: #2e3a52;
+  --theme-color-surface-primary-negative: #2e3a52;
+
+  --theme-color-surface-secondary-default: #43454a;
+  --theme-color-surface-secondary-hover: #4e5157;
+  --theme-color-surface-secondary-active: #5a5d63;
+  --theme-color-surface-secondary-negative: #2b2d30;
+
+  --theme-color-surface-success-default: #5fb865;
+  --theme-color-surface-success-negative: #2f4a2f;
+  --theme-color-surface-danger-default: #db5c5c;
+  --theme-color-surface-danger-negative: #4a2c2c;
+  --theme-color-surface-warning-default: #e5a23b;
+  --theme-color-surface-warning-negative: #3a3020;
+  --theme-color-surface-info-default: #548af7;
+  --theme-color-surface-info-negative: #25304a;
+
+  /* borders */
+  --theme-color-border-light-default: #43454a;
+  --theme-color-border-light-hover: #5a5d63;
+  --theme-color-border-light-active: #6f737a;
+  --theme-color-border-light-disabled: #393b40;
+  --theme-color-border-primary-default: #3574f0;
+  --theme-color-border-primary-focus: #548af7;
+
+  /* text */
+  --theme-color-text-base-title: #dfe1e5;
+  --theme-color-text-base-subtitle: #c9ccd1;
+  --theme-color-text-base-caption: #9da0a8;
+  --theme-color-text-base-disabled: #6f737a;
+  --theme-color-text-base-text-dark: #dfe1e5;
+  /* "*-light" = text meant for light surfaces (labels of Radio, Checkbox, …) */
+  --theme-color-text-base-title-light: #dfe1e5;
+  --theme-color-text-base-subtitle-light: #c9ccd1;
+  --theme-color-text-base-caption-light: #9da0a8;
+  --theme-color-text-base-disabled-light: #6f737a;
+  --theme-color-text-light-default: #9da0a8;
+  --theme-color-text-light-hover: #dfe1e5;
+  --theme-color-text-light-active: #dfe1e5;
+  --theme-color-text-light-disabled: #6f737a;
+  --theme-color-text-primary-default: #7aa7ff;
+  --theme-color-text-primary-hover: #a8c5ff;
+  --theme-color-text-primary-active: #a8c5ff;
+  --theme-color-text-success-default: #9fd8a2;
+  --theme-color-text-danger-default: #f2a7a7;
+  --theme-color-text-warning-default: #f0c27a;
+  --theme-color-text-info-default: #9cc4ef;
+  --theme-color-text-secondary-default: #c9ccd1;
+}
+
+/* Components with hardcoded light colors */
+.mtf-Modal--modal {
+  background: #2b2d30;
+  color: #dfe1e5;
+  border: 1px solid #393b40;
+}
+.mtf-Modal--header,
+.mtf-Modal--footer { border-color: #393b40 !important; }
+.mtf-Modal--headerTitle { font-size: 16px; line-height: 1.4; }
+.mtf-Modal--headerSubtitle { font-size: 12px; line-height: 1.4; }
+
+/* Inputs fill their container (Motif defaults to inline sizing) */
+.mtf-InputText,
+.mtf-Textarea,
+.mtf-Select { width: 100%; }
+
+/* Motif draws its own focus border on fields; drop the global outline on the inner element */
+[class*="mtf-"] input:focus-visible,
+[class*="mtf-"] textarea:focus-visible { outline: none; }

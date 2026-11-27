@@ -1,0 +1,11 @@
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left; padding: 10px 12px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.option:hover { border-color: var(--border-strong); }
+.selected { border-color: var(--warn); background: var(--warn-bg); }
+.radio { width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--idle); flex: none; }
+.selected .radio { border-color: var(--warn); background: radial-gradient(var(--warn) 4px, transparent 5px); }
+.text { font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { font-size: 12px; color: var(--bad-text); }

@@ -1,0 +1,35 @@
+.sidebar {
+  flex: 0 1 320px; min-width: 280px; background: var(--col); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+
+/* Motif Tab as a compact segmented control */
+.tabs { padding: 10px 10px 8px; border-bottom: 1px solid var(--border); }
+.tabs :global(.mtf-Tab--tabHeader) { padding: 2px; gap: 2px; background: var(--panel); border-radius: 6px; flex-wrap: nowrap; }
+.tabs :global(.mtf-Tab--tabItem) { padding: 6px 8px; border: none; border-radius: 4px; background: none; color: var(--muted); }
+.tabs :global(.mtf-Tab--tabItem):hover { color: var(--text); }
+.tabs :global(.mtf-Tab--active) { background: var(--border-strong); color: var(--text); }
+.tabs :global(.mtf-Tab--tabItem-title) { font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+
+.prControls { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 0; }
+a.item { text-decoration: none; }
+a.item:hover { border-color: var(--border-strong); text-decoration: none; }
+.list { display: flex; flex-direction: column; gap: 6px; padding: 10px; overflow-y: auto; }
+
+/* compact cards, same look as the left sidebar's issue cards */
+.item {
+  text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; color: var(--text); display: flex; flex-direction: column; gap: 6px;
+}
+button.item:hover { border-color: var(--border-strong); }
+.meta { display: flex; gap: 8px; align-items: center; font-size: 11px; }
+.right { margin-left: auto; }
+.title { font-size: 13px; }
+
+@media (min-width: 1140px) {
+  .sidebar { min-height: 0; overflow: hidden; }
+  .prControls { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 0; }
+a.item { text-decoration: none; }
+a.item:hover { border-color: var(--border-strong); text-decoration: none; }
+.list { flex: 1 1 auto; min-height: 0; }
+}

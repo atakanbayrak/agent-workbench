@@ -1,0 +1,11 @@
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow: auto; }
+.item {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+}
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+.question { font-size: 13px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer {
+  display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ok-text);
+  border-left: 2px solid var(--ok-border); padding-left: 10px; white-space: pre-wrap; overflow-wrap: anywhere;
+}

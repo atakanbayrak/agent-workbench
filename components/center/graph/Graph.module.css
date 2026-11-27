@@ -1,0 +1,98 @@
+/* root prompt */
+.rootRow { display: flex; align-items: flex-start; gap: 12px; }
+.root {
+  width: 250px; flex: none; background: var(--panel); border: 1px solid var(--prompt-border);
+  border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.rootMeta { font-size: 11px; color: var(--prompt-text); }
+.rootText { font-size: 12px; line-height: 1.45; color: var(--text-2); }
+.rootNote { margin-top: 12px; }
+.rootBranch { font-size: 11px; color: #e8a8a8; background: #3a2a2c; padding: 2px 6px; border-radius: 4px; align-self: flex-start; }
+
+/* review → IDE → PR, after all lanes */
+.finishRow { display: flex; align-items: stretch; margin-left: 24px; }
+.finishEdge { width: 2px; background: var(--border-strong); margin-right: 0; flex: none; }
+.finish {
+  display: flex; align-items: center; margin-top: 14px; padding-left: 22px; position: relative;
+}
+.finish::before {
+  content: ""; position: absolute; left: -2px; top: 50%; width: 22px; height: 2px; background: var(--border-strong);
+}
+.finishStep {
+  font-size: 12px; color: var(--muted); background: var(--panel); border: 1px dashed var(--border-strong);
+  border-radius: 8px; padding: 7px 11px; white-space: nowrap;
+}
+
+/* lanes */
+.lanes {
+  margin-left: 24px; border-left: 2px solid var(--border-strong); padding-top: 6px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.lane { display: flex; align-items: center; min-width: max-content; }
+.segment { display: contents; }
+.laneTop { align-items: flex-start; }
+.laneTop > .edge { margin-top: 19px; }
+
+.edge { height: 2px; width: 24px; flex: none; }
+.edgeBranch { width: 22px; background: var(--border-strong); }
+.edgeDone { background: var(--ok-border); }
+.edgeRunning { background: var(--accent-2); }
+.edgeDecision { background: var(--warn); }
+.edgeWaiting { background: repeating-linear-gradient(90deg, var(--border-strong) 0 4px, transparent 4px 7px); }
+
+/* step node */
+.step {
+  width: 230px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 11px; display: flex; align-items: center; gap: 8px;
+}
+.stepTitle { font-size: 12px; font-weight: 500; }
+.stepDone { border-color: var(--ok-border); }
+.stepRunning { background: var(--running-bg); border-color: var(--accent-2); }
+.stepDecision .stepTitle { color: var(--text-2); }
+.stepWaiting { border-style: dashed; border-color: var(--border-strong); }
+.stepWaiting .stepTitle { color: var(--muted); font-weight: 400; }
+
+.icon { width: 18px; height: 18px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
+.iconDone { background: var(--ok); }
+.iconIdle { border: 2px solid var(--idle); }
+.iconRunning { border: 2px solid var(--accent-2); border-top-color: transparent; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .iconRunning { animation: none; } }
+
+/* chain chips */
+.chip {
+  font-size: 11px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 4px 10px; white-space: nowrap;
+}
+.chipPrompt { color: var(--prompt-text); }
+.chipPromptNew { border-color: var(--prompt-border); }
+.chipCommit { color: var(--ok-text); border-color: var(--ok-border); }
+.chipRunning { background: var(--running-bg); border: 1px dashed var(--accent-2); color: var(--accent-text); }
+.chipPlanned { border-style: dashed; border-color: var(--border-strong); color: var(--muted); background: transparent; }
+
+/* decision node */
+.decision {
+  width: 340px; background: var(--warn-bg); border: 1px solid var(--warn); border-radius: 10px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.decisionHead { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--warn-text); font-weight: 600; }
+.decisionQuestion { font-size: 12px; line-height: 1.45; color: var(--warn-soft); }
+.decisionActions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* step revisits + end-of-task review */
+.revisits { margin-left: auto; font-size: 11px; color: var(--accent-text); background: var(--running-bg); border-radius: 8px; padding: 1px 6px; }
+.edgeReview { background: var(--prompt-border); }
+.review {
+  width: 300px; background: #2d2840; border: 1px solid var(--prompt-border); border-radius: 10px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.reviewHead { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--prompt-text); font-weight: 600; }
+.reviewHead :global(.material-symbols-outlined) { font-size: 15px; }
+.reviewSummary { font-size: 12px; color: var(--text-2); }
+.finishActive { border-style: solid; border-color: var(--accent-2); color: var(--accent-text); }
+.finishDone { border-style: solid; border-color: var(--ok-border); color: var(--ok-text); }
+.decisionQuestion {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.prLink { text-decoration: none; }
+.prLink:hover { text-decoration: underline; }

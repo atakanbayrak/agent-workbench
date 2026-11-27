@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Agent Workbench – ana ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1e1f22}
+a{color:#7aa7ff}a:hover{color:#a8c5ff}
+button{font-family:inherit;cursor:pointer}
+textarea,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:100%;min-height:1000px;box-sizing:border-box;background:#1e1f22;color:#dfe1e5;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex;flex-direction:column">
+
+<!-- Top bar -->
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 16px;background:#2b2d30;border-bottom:1px solid #393b40">
+<div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px">
+<span style="width:22px;height:22px;border-radius:6px;background:#3574f0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6h3a4 4 0 0 1 4 4M8.5 18h3a4 4 0 0 0 4-4"/></svg></span>
+Agent Workbench</div>
+<span style="color:#9da0a8">motifreact</span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#e8a8a8;background:#3a2a2c;padding:3px 8px;border-radius:4px">feature/offcanvas_component_creation</span>
+<div style="flex:1"></div>
+<span style="display:flex;align-items:center;gap:6px;color:#9da0a8"><span style="width:8px;height:8px;border-radius:50%;background:#5fb865"></span>Jira bağlı</span>
+<span style="display:flex;align-items:center;gap:6px;color:#9da0a8"><span style="width:8px;height:8px;border-radius:50%;background:#5fb865"></span>GitHub bağlı</span>
+<span style="width:28px;height:28px;border-radius:50%;background:#4a3f6b;color:#d9ccff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px">EK</span>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;flex:1;min-height:0">
+
+<!-- LEFT: open issues -->
+<aside style="flex:0 1 300px;min-width:260px;box-sizing:border-box;background:#232427;border-right:1px solid #393b40;display:flex;flex-direction:column">
+<div style="padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #393b40">
+<div style="display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:13px;font-weight:600;letter-spacing:.02em">Açık İşler</h2><span style="color:#9da0a8;font-size:12px">Jira · 5</span></div>
+<label style="display:flex;flex-direction:column;gap:4px"><span style="position:absolute;left:-9999px">İşlerde ara</span><input type="search" placeholder="Ara veya MOT-…" style="height:30px;box-sizing:border-box;background:#1e1f22;border:1px solid #43454a;border-radius:6px;color:#dfe1e5;padding:0 10px;font-size:12px"></label>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px;padding:10px">
+<button style="text-align:left;background:#2e3a52;border:1px solid #3574f0;border-radius:8px;padding:10px;color:#dfe1e5;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#a8c5ff">MOT-142</span><span style="background:#2f4a2f;color:#9fd8a2;padding:1px 6px;border-radius:4px">Story</span><span style="margin-left:auto;color:#a8c5ff">Çalışıyor</span></span>
+<span style="font-size:13px;font-weight:500">Offcanvas bileşeni oluştur</span></button>
+
+<button style="text-align:left;background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;color:#dfe1e5;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-138</span><span style="background:#4a2c2c;color:#f2a7a7;padding:1px 6px;border-radius:4px">Bug</span><span style="margin-left:auto;color:#9da0a8">Yüksek</span></span>
+<span style="font-size:13px">Modal overlay scroll kilidi çalışmıyor</span></button>
+
+<button style="text-align:left;background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;color:#dfe1e5;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-135</span><span style="background:#2c3a4a;color:#9cc4ef;padding:1px 6px;border-radius:4px">Task</span><span style="margin-left:auto;color:#9da0a8">Orta</span></span>
+<span style="font-size:13px">Drawer snapshot testlerini güncelle</span></button>
+
+<button style="text-align:left;background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;color:#dfe1e5;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-131</span><span style="background:#2f4a2f;color:#9fd8a2;padding:1px 6px;border-radius:4px">Story</span><span style="margin-left:auto;color:#9da0a8">Orta</span></span>
+<span style="font-size:13px">Tooltip erişilebilirlik iyileştirmeleri</span></button>
+
+<button style="text-align:left;background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;color:#dfe1e5;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-127</span><span style="background:#2c3a4a;color:#9cc4ef;padding:1px 6px;border-radius:4px">Task</span><span style="margin-left:auto;color:#9da0a8">Düşük</span></span>
+<span style="font-size:13px">Button'a loading state ekle</span></button>
+</div>
+
+<!-- Task definition -->
+<div style="margin-top:auto;border-top:1px solid #393b40;padding:14px;display:flex;flex-direction:column;gap:10px;background:#26272a">
+<div style="font-size:11px;color:#9da0a8;text-transform:uppercase;letter-spacing:.06em">Görev tanımı · MOT-142</div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:500">Prompt</span>
+<textarea rows="4" style="resize:vertical;background:#1e1f22;border:1px solid #43454a;border-radius:6px;color:#dfe1e5;padding:8px;font-size:12px;line-height:1.5">Drawer'ı temel alarak erişilebilir bir Offcanvas bileşeni yaz. useModalOverlay hook'unu kullan, mevcut types.ts yapısına uy.</textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:500">Adımlar</span>
+<ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;color:#c9ccd1;font-size:12px;line-height:1.4">
+<li>Bileşen iskeleti ve props tipleri</li>
+<li>useModalOverlay entegrasyonu</li>
+<li>Placement varyantları</li>
+<li>Focus trap + ESC ile kapanma</li>
+<li>Snapshot ve birim testleri</li>
+</ol>
+<button style="align-self:flex-start;background:none;border:none;color:#7aa7ff;font-size:12px;padding:4px 0">+ Adım ekle</button></div>
+<button style="height:36px;border:none;border-radius:6px;background:#3574f0;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Çalıştır</button>
+</div>
+</aside>
+
+<!-- CENTER: graph -->
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;background:#1e1f22">
+<div style="padding:14px 20px;border-bottom:1px solid #393b40;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:15px;font-weight:600"><span style="font-family:'JetBrains Mono',monospace;color:#a8c5ff;font-weight:500">MOT-142</span> · Offcanvas bileşeni oluştur</div>
+<div style="display:flex;align-items:center;gap:10px;color:#9da0a8;font-size:12px"><span>3 prompt · 5 commit · 2 karar</span><span style="width:120px;height:6px;border-radius:3px;background:#393b40;display:block;overflow:hidden"><span style="display:block;width:50%;height:100%;background:#548af7"></span></span><span>2/5 adım tamam</span></div></div>
+<div style="flex:1"></div>
+<div role="tablist" style="display:flex;gap:2px;background:#2b2d30;border-radius:6px;padding:2px">
+<button role="tab" aria-selected="true" style="border:none;border-radius:4px;padding:6px 12px;background:#43454a;color:#dfe1e5;font-size:12px">Graph</button>
+<button role="tab" aria-selected="false" style="border:none;border-radius:4px;padding:6px 12px;background:none;color:#9da0a8;font-size:12px">Zaman çizelgesi</button>
+<button role="tab" aria-selected="false" style="border:none;border-radius:4px;padding:6px 12px;background:none;color:#9da0a8;font-size:12px">Context</button>
+</div>
+<button style="height:30px;border:1px solid #6b4a4a;border-radius:6px;background:none;color:#f2a7a7;font-size:12px;padding:0 12px">Durdur</button>
+</div>
+
+<!-- Dot canvas -->
+<div style="flex:1;overflow-x:auto;background-color:#1e1f22;background-image:radial-gradient(#34363b 1.2px,transparent 1.2px);background-size:18px 18px;padding:28px 24px;display:flex;flex-direction:column;gap:0">
+
+<!-- Root prompt -->
+<div style="display:flex;align-items:flex-start;gap:12px">
+<div style="width:250px;flex:none;background:#2b2d30;border:1px solid #6b5aa8;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;color:#c7b8ff;font-family:'JetBrains Mono',monospace">P1 · ana prompt · 10:02</span>
+<span style="font-size:12px;line-height:1.45;color:#c9ccd1">Drawer'ı temel alarak erişilebilir bir Offcanvas bileşeni yaz…</span></div>
+<span style="margin-top:12px;color:#9da0a8;font-size:12px">5 adıma bölündü</span>
+</div>
+
+<div style="margin-left:24px;border-left:2px solid #43454a;padding:6px 0 0 0;display:flex;flex-direction:column;gap:14px">
+
+<!-- Step 1 done -->
+<div style="display:flex;align-items:center;min-width:max-content">
+<span style="width:22px;height:2px;background:#43454a"></span>
+<div style="width:230px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:8px">
+<span style="width:18px;height:18px;border-radius:50%;background:#5fb865;display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1e1f22" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<span style="font-size:12px;font-weight:500">1 · Bileşen iskeleti ve tipler</span></div>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #393b40;border-radius:14px;padding:4px 10px;color:#c7b8ff">P1</span>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:14px;padding:4px 10px;color:#9fd8a2">c3f1a2 · Offcanvas.tsx +84</span>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:14px;padding:4px 10px;color:#9fd8a2">8d20e9 · types.ts +22</span>
+</div>
+
+<!-- Step 2 done -->
+<div style="display:flex;align-items:center;min-width:max-content">
+<span style="width:22px;height:2px;background:#43454a"></span>
+<div style="width:230px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:8px">
+<span style="width:18px;height:18px;border-radius:50%;background:#5fb865;display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1e1f22" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<span style="font-size:12px;font-weight:500">2 · useModalOverlay entegrasyonu</span></div>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #393b40;border-radius:14px;padding:4px 10px;color:#c7b8ff">P1</span>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #6b5aa8;border-radius:14px;padding:4px 10px;color:#c7b8ff">P2 · "body scroll'u kilitle"</span>
+<span style="width:24px;height:2px;background:#3d5a3f"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:14px;padding:4px 10px;color:#9fd8a2">a91b7c · useModalOverlay.ts +31 −6</span>
+</div>
+
+<!-- Step 3 running -->
+<div style="display:flex;align-items:center;min-width:max-content">
+<span style="width:22px;height:2px;background:#43454a"></span>
+<div style="width:230px;background:#25304a;border:1px solid #548af7;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:8px">
+<span style="width:18px;height:18px;border-radius:50%;border:2px solid #548af7;border-top-color:transparent;box-sizing:border-box;flex:none"></span>
+<span style="font-size:12px;font-weight:500">3 · Placement varyantları</span></div>
+<span style="width:24px;height:2px;background:#548af7"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #6b5aa8;border-radius:14px;padding:4px 10px;color:#c7b8ff">P3 · "top/bottom da olsun"</span>
+<span style="width:24px;height:2px;background:#548af7"></span>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:#2b2d30;border:1px solid #3d5a3f;border-radius:14px;padding:4px 10px;color:#9fd8a2">f02c11 · start/end</span>
+<span style="width:24px;height:2px;background:#548af7"></span>
+<span style="font-size:11px;background:#25304a;border:1px dashed #548af7;border-radius:14px;padding:4px 10px;color:#a8c5ff">Çalışıyor… Offcanvas.module.css</span>
+</div>
+
+<!-- Step 4 decision -->
+<div style="display:flex;align-items:flex-start;min-width:max-content">
+<span style="width:22px;height:2px;background:#43454a;margin-top:19px"></span>
+<div style="width:230px;background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:8px">
+<span style="width:18px;height:18px;border-radius:50%;border:2px solid #6f737a;box-sizing:border-box;flex:none"></span>
+<span style="font-size:12px;font-weight:500;color:#c9ccd1">4 · Focus trap + ESC</span></div>
+<span style="width:24px;height:2px;background:#e5a23b;margin-top:19px"></span>
+<div style="width:340px;background:#3a3020;border:1px solid #e5a23b;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;align-items:center;gap:6px;font-size:11px;color:#f0c27a;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="2.2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>KARAR BEKLİYOR · K2</span>
+<span style="font-size:12px;line-height:1.45;color:#f1e3c8">Focus trap için mevcut useFocusTrap hook'u mu kullanılsın, yoksa focus-trap-react eklensin mi?</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button style="border:none;border-radius:5px;background:#e5a23b;color:#1e1f22;font-size:12px;font-weight:600;padding:6px 10px">useFocusTrap kullan</button>
+<button style="border:1px solid #8a6a32;border-radius:5px;background:none;color:#f1e3c8;font-size:12px;padding:6px 10px">focus-trap-react ekle</button>
+<button style="border:none;background:none;color:#f0c27a;font-size:12px;padding:6px 4px">Not yaz…</button>
+</div></div>
+</div>
+
+<!-- Step 5 pending -->
+<div style="display:flex;align-items:center;min-width:max-content">
+<span style="width:22px;height:2px;background:#43454a"></span>
+<div style="width:230px;background:#2b2d30;border:1px dashed #43454a;border-radius:8px;padding:9px 11px;display:flex;align-items:center;gap:8px">
+<span style="width:18px;height:18px;border-radius:50%;border:2px solid #6f737a;box-sizing:border-box;flex:none"></span>
+<span style="font-size:12px;color:#9da0a8">5 · Snapshot ve birim testleri</span></div>
+</div>
+</div>
+
+<!-- Decision log -->
+<section style="margin-top:28px;max-width:640px;background:#2b2d30;border:1px solid #393b40;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:12px;font-weight:600;color:#dfe1e5">Karar geçmişi</h3>
+<div style="display:flex;gap:10px;font-size:12px;line-height:1.45"><span style="font-family:'JetBrains Mono',monospace;color:#9fd8a2;flex:none">K1 ✓</span><span style="color:#c9ccd1">Animasyon CSS transition ile yapılacak, framer-motion eklenmeyecek. <span style="color:#9da0a8">P2'de verildi · adım 2</span></span></div>
+<div style="display:flex;gap:10px;font-size:12px;line-height:1.45"><span style="font-family:'JetBrains Mono',monospace;color:#f0c27a;flex:none">K2 …</span><span style="color:#c9ccd1">Focus trap kaynağı. <span style="color:#9da0a8">Adım 4 bunu bekliyor</span></span></div>
+</section>
+</div>
+</main>
+
+<!-- RIGHT: review -->
+<aside style="flex:0 1 320px;min-width:280px;box-sizing:border-box;background:#232427;border-left:1px solid #393b40;display:flex;flex-direction:column">
+<div style="padding:14px;border-bottom:1px solid #393b40;display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:13px;font-weight:600">Review Bekliyor</h2><span style="color:#9da0a8;font-size:12px">1</span></div>
+<div style="padding:10px;display:flex;flex-direction:column;gap:10px">
+
+<div style="background:#2b2d30;border:1px solid #393b40;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;gap:8px;align-items:center;font-size:11px"><span style="font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-136</span><span style="margin-left:auto;color:#9fd8a2">4/4 adım ✓</span></span>
+<span style="font-size:13px;font-weight:500">Drawer kapanış animasyonu</span>
+<div style="display:flex;gap:12px;font-size:12px;color:#9da0a8"><span>6 dosya</span><span style="color:#9fd8a2">+142</span><span style="color:#f2a7a7">−38</span><span>2 prompt</span></div>
+<div style="display:flex;flex-direction:column;gap:3px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#c9ccd1">
+<span>M Drawer.tsx</span><span>M Drawer.module.css</span><span>M useModalOverlay.ts</span><span style="color:#9da0a8">+3 dosya daha</span></div>
+<div style="display:flex;gap:6px">
+<button style="flex:1;height:32px;border:1px solid #43454a;border-radius:6px;background:#1e1f22;color:#dfe1e5;font-size:12px">IDE'de aç</button>
+<button style="flex:1;height:32px;border:none;border-radius:6px;background:#3574f0;color:#fff;font-size:12px;font-weight:600">PR aç</button></div>
+<span style="font-size:11px;color:#9da0a8">Hedef: GitHub · main ← feature/drawer-close-anim</span>
+</div>
+</div>
+
+<div style="padding:14px 14px 8px;border-top:1px solid #393b40;display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0;font-size:13px;font-weight:600">PR Açıldı</h2><span style="color:#9da0a8;font-size:12px">2</span></div>
+<div style="padding:0 10px 10px;display:flex;flex-direction:column;gap:8px">
+<div style="background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-129</span>
+<span style="font-size:12px">Theme token güncellemesi</span>
+<a href="#" style="font-size:12px">PR #212 · Review'da</a></div>
+<div style="background:#2b2d30;border:1px solid #393b40;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#9da0a8">MOT-124</span>
+<span style="font-size:12px">Accordion klavye navigasyonu</span>
+<a href="#" style="font-size:12px">PR #208 · Merge edildi</a></div>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

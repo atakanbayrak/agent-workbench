@@ -1,0 +1,41 @@
+/* Design tokens — IntelliJ New UI dark theme, colors from design/Main.dc.html */
+:root {
+  --bg: #1e1f22;
+  --panel: #2b2d30;
+  --col: #232427;
+  --col-raised: #26272a;
+  --border: #393b40;
+  --border-strong: #43454a;
+  --text: #dfe1e5;
+  --text-2: #c9ccd1;
+  --muted: #9da0a8;
+  --idle: #6f737a;
+  --dot: #34363b;
+
+  --accent: #3574f0;
+  --accent-2: #548af7;
+  --accent-text: #a8c5ff;
+  --accent-bg: #2e3a52;
+  --link: #7aa7ff;
+  --running-bg: #25304a;
+
+  --ok: #5fb865;
+  --ok-bg: #2f4a2f;
+  --ok-text: #9fd8a2;
+  --ok-border: #3d5a3f;
+  --bad-text: #f2a7a7;
+  --bad-border: #6b4a4a;
+
+  --prompt-text: #c7b8ff;
+  --prompt-border: #6b5aa8;
+
+  --warn: #e5a23b;
+  --warn-text: #f0c27a;
+  --warn-bg: #3a3020;
+  --warn-soft: #f1e3c8;
+  --warn-border: #8a6a32;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}

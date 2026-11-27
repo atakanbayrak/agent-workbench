@@ -1,0 +1,16 @@
+.bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.path { flex: 1; min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.list {
+  height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+}
+.list[aria-busy="true"] { opacity: 0.6; }
+.row {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: 6px;
+  background: none; color: var(--text); text-align: left; font-size: 13px;
+}
+.row:hover { background: var(--panel); }
+.icon { font-size: 18px; color: var(--muted); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.error { font-size: 12px; color: var(--bad-text); padding: 6px; }
+.warn { font-size: 11px; color: var(--warn-text); }

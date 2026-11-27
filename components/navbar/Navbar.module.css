@@ -1,0 +1,29 @@
+.navbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.brandIcon {
+  width: 22px; height: 22px; border-radius: 6px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.branch { font-size: 12px; color: #e8a8a8; background: #3a2a2c; padding: 3px 8px; border-radius: 4px; }
+.chip {
+  display: flex; align-items: center; gap: 6px; color: var(--muted);
+  background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; font-size: 13px;
+}
+.chip:hover { border-color: var(--border-strong); color: var(--text); }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: #4a3f6b; color: #d9ccff;
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 11px;
+}
+.settings { display: flex; }
+.project {
+  display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--text);
+  background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 6px 3px 8px;
+}
+.project:hover { border-color: var(--border-strong); background: var(--bg); }
+.project :global(.material-symbols-outlined) { font-size: 18px; color: var(--muted); }
+.projectEmpty { color: var(--warn-text); border-color: var(--warn-border); }
+.projectEmpty :global(.material-symbols-outlined) { color: var(--warn-text); }
+.warn { font-size: 11px; color: var(--warn-text); }

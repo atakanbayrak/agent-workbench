@@ -1,0 +1,46 @@
+/* Element defaults and small utility classes shared across all regions.
+   Component-specific styles live next to each component as *.module.css. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--accent-text); text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+textarea, input { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+h3 { margin: 0; font-size: 12px; font-weight: 600; }
+p { margin: 0; }
+code { font-family: var(--font-mono); font-size: 11px; background: var(--bg); padding: 1px 4px; border-radius: 3px; }
+
+/* text */
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--muted); }
+.accent { color: var(--accent-text); }
+.ok { color: var(--ok-text); }
+.bad { color: var(--bad-text); }
+.warn { color: var(--warn-text); }
+.small { font-size: 12px; }
+.tiny { font-size: 11px; }
+.strong { font-weight: 500; }
+.eyebrow { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* layout */
+.spacer { flex: 1; }
+.grow { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.gap { gap: 10px; }
+.gap-sm { gap: 6px; }
+.gap-lg { gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.stack-sm { display: flex; flex-direction: column; gap: 6px; }
+.stack-xs { display: flex; flex-direction: column; gap: 4px; }
+.stack-lg { display: flex; flex-direction: column; gap: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
