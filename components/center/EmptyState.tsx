@@ -1,6 +1,7 @@
 import { Button } from "@motif-ui/react";
 import type { Issue } from "../../lib/types";
 import styles from "./CenterPanel.module.css";
+import { useT } from "../providers/I18nProvider";
 
 /** No issue selected, or the selected issue has no plan yet. */
 interface Props {
@@ -11,10 +12,11 @@ interface Props {
 }
 
 export default function EmptyState({ issue, showCreateButton, onCreatePlan }: Props) {
+  const t = useT();
   if (!issue) {
     return (
       <div className={`${styles.canvas} ${styles.centered}`}>
-        <p className="muted">Soldan bir iş seç ya da yeni bir iş oluştur.</p>
+        <p className="muted">{t("center.pickIssue")}</p>
       </div>
     );
   }
@@ -27,13 +29,13 @@ export default function EmptyState({ issue, showCreateButton, onCreatePlan }: Pr
       </div>
       <div className={`${styles.canvas} ${styles.centered}`}>
         <div className={styles.emptyCard}>
-          <strong>Bu iş için henüz plan yok</strong>
+          <strong>{t("center.noPlanTitle")}</strong>
           <p className="muted small">
             {showCreateButton
-              ? "Prompt yaz, adımlara böl ve onayla. Onaylanan adımlar burada graph olarak görünür."
-              : "Sol paneldeki “Prompt oluştur” ile prompt yaz ve adımları onayla. Onaylanan adımlar burada graph olarak görünür."}
+              ? t("center.noPlanCenter")
+              : t("center.noPlanSidebar")}
           </p>
-          {showCreateButton && <Button icon="add" label="Prompt oluştur" onClick={onCreatePlan} />}
+          {showCreateButton && <Button icon="add" label={t("sidebar.createPrompt")} onClick={onCreatePlan} />}
         </div>
       </div>
     </>

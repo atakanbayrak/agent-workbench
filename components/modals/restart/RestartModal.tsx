@@ -5,6 +5,7 @@ import { Button, Modal } from "@motif-ui/react";
 import type { ChangedFile } from "../../../lib/types";
 import { FieldHint } from "../../shared/Field";
 import styles from "./Restart.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   open: boolean;
@@ -16,6 +17,7 @@ interface Props {
 
 /** Restarting Claude on a worktree that still has uncommitted changes from an earlier run. */
 export default function RestartModal({ open, changes, onClose, onStart }: Props) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const start = async (mode: "discard" | "keep") => {
     setBusy(true);
@@ -25,14 +27,14 @@ export default function RestartModal({ open, changes, onClose, onStart }: Props)
   return (
     <Modal
       open={open}
-      title="Önceki çalışmadan kalan değişiklikler var"
-      subtitle={`${changes.length} dosya commit'lenmemiş`}
+      title={t("restart.title")}
+      subtitle={t("restart.subtitle", { n: changes.length })}
       size="md"
       onClose={onClose}
       buttons={[
-        <Button key="cancel" label="Vazgeç" shape="textonly" variant="secondary" onClick={onClose} />,
-        <Button key="keep" label="Koruyarak başlat" shape="outline" variant="secondary" disabled={busy} onClick={() => start("keep")} />,
-        <Button key="discard" label="Geri al ve baştan başlat" variant="danger" disabled={busy} onClick={() => start("discard")} />,
+        <Button key="cancel" label={t("common.cancel")} shape="textonly" variant="secondary" onClick={onClose} />,
+        <Button key="keep" label={t("restart.keep")} shape="outline" variant="secondary" disabled={busy} onClick={() => start("keep")} />,
+        <Button key="discard" label={t("restart.discard")} variant="danger" disabled={busy} onClick={() => start("discard")} />,
       ]}
     >
       <div className="stack">
@@ -44,8 +46,7 @@ export default function RestartModal({ open, changes, onClose, onStart }: Props)
           ))}
         </div>
         <FieldHint>
-          “Geri al” bu worktree&apos;deki commit&apos;lenmemiş tüm değişiklikleri ve yeni dosyaları siler; geri getirilemez.
-          Daha önce onaylayıp commit&apos;lediklerin korunur. Terminal yeni bir oturumla açılır, önceki Claude oturumu kapanır.
+          {t("restart.hint")}
         </FieldHint>
       </div>
     </Modal>

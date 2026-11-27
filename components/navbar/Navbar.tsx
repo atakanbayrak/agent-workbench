@@ -4,6 +4,7 @@ import type { Connections, WorkspaceInfo } from "../../lib/types";
 import type { ConnectionsView } from "../modals/connections/ConnectionsModal";
 import StatusChip from "./StatusChip";
 import styles from "./Navbar.module.css";
+import { useT } from "../providers/I18nProvider";
 
 interface Props {
   workspace: WorkspaceInfo;
@@ -29,6 +30,7 @@ function BrandIcon() {
 }
 
 export default function Navbar(props: Props) {
+  const t = useT();
   const { workspace, connections, onOpenConnections, onOpenSettings, project, projectError, onPickProject } = props;
   const { claudeCode } = connections;
   return (
@@ -40,22 +42,22 @@ export default function Navbar(props: Props) {
       <button
         className={`${styles.project} ${project ? "" : styles.projectEmpty}`}
         onClick={onPickProject}
-        title={project?.path ?? projectError ?? "Workbench'in çalışacağı proje klasörünü seç"}
+        title={project?.path ?? projectError ?? t("navbar.pickProjectTitle")}
       >
         <span className="material-symbols-outlined" aria-hidden="true">
           {project ? "folder_code" : "create_new_folder"}
         </span>
-        {project ? project.name : projectError ? "Proje bulunamadı" : "Proje klasörü seç"}
+        {project ? project.name : projectError ? t("navbar.projectNotFound") : t("navbar.pickProject")}
         <span className="material-symbols-outlined" aria-hidden="true">
           arrow_drop_down
         </span>
       </button>
-      {project && !project.isGitRepo && <span className={styles.warn}>git repo değil</span>}
+      {project && !project.isGitRepo && <span className={styles.warn}>{t("navbar.notGitRepo")}</span>}
       <div className="spacer" />
       <StatusChip ok={claudeCode.loggedIn} label="Claude" onClick={() => onOpenConnections("list")} />
       <StatusChip ok={connections.jira.connected} label="Jira" onClick={() => onOpenConnections("list")} />
       <StatusChip ok={connections.github.connected} label="GitHub" onClick={() => onOpenConnections("list")} />
-      <span className={styles.settings} title="Ayarlar">
+      <span className={styles.settings} title={t("navbar.settings")}>
         <IconButton name="settings" size="sm" variant="secondary" onClick={onOpenSettings} />
       </span>
       <span className={styles.avatar}>{workspace.userInitials}</span>

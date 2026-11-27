@@ -9,6 +9,7 @@ import EmptyState from "./EmptyState";
 import TaskGraph from "./graph/TaskGraph";
 import TerminalDock from "./terminal/TerminalDock";
 import styles from "./CenterPanel.module.css";
+import { useT } from "../providers/I18nProvider";
 
 interface Props {
   task?: Task;
@@ -54,6 +55,7 @@ interface TaskViewProps {
 }
 
 function TaskView({ task, hasPlan, tab, onTabChange, onShowDefinition, exec }: TaskViewProps) {
+  const t = useT();
   const progress = taskProgress(task);
   return (
     <>
@@ -72,7 +74,7 @@ function TaskView({ task, hasPlan, tab, onTabChange, onShowDefinition, exec }: T
             <DecisionLog decisions={task.decisions} />
           </>
         ) : (
-          <p className="muted">{tab === "timeline" ? "Zaman çizelgesi" : "Context"} görünümü sonraki adımlarda eklenecek.</p>
+          <p className="muted">{t("center.comingSoon", { view: tab === "timeline" ? t("center.tabTimeline") : t("center.tabContext") })}</p>
         )}
       </div>
     </>

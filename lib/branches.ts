@@ -1,5 +1,6 @@
 // Git branch helpers for the plan wizard (no React).
 import type { BranchInfo, Issue } from "./types";
+import type { TKey } from "./i18n";
 import type { Option } from "./options";
 
 /** Base branches offered in the wizard. Later: read from the project repo (`git branch -r`). */
@@ -33,18 +34,18 @@ export function defaultBranch(issue: Pick<Issue, "key" | "type" | "summary">): B
 }
 
 /**
- * A simplified `git check-ref-format --branch`. Returns an error message, or null when valid.
+ * A simplified `git check-ref-format --branch`. Returns the translation key of the problem, or null when valid.
  */
-export function validateBranchName(name: string, base?: string): string | null {
+export function validateBranchName(name: string, base?: string): TKey | null {
   const n = name.trim();
-  if (!n) return "Branch adı gerekli.";
-  if (n.length > 100) return "Branch adı en fazla 100 karakter olabilir.";
-  if (/\s/.test(n)) return "Branch adında boşluk olamaz.";
-  if (/[~^:?*[\\\x00-\x1f\x7f]/.test(n)) return "Branch adında ~ ^ : ? * [ \\ karakterleri olamaz.";
-  if (n.includes("..") || n.includes("@{") || n.includes("//")) return "Branch adında “..”, “@{” veya “//” olamaz.";
-  if (/^[/.-]|[/.]$/.test(n) || n.endsWith(".lock") || n.includes("/.")) return "Branch adı “/”, “.” veya “-” ile başlayamaz, “/” veya “.” ile bitemez.";
-  if (n === "@" || n === "HEAD") return "Bu ad kullanılamaz.";
-  if (base && n === base) return "Yeni branch, başlangıç branch'iyle aynı olamaz.";
+  if (!n) return "branchValidation.required";
+  if (n.length > 100) return "branchValidation.tooLong";
+  if (/\s/.test(n)) return "branchValidation.spaces";
+  if (/[~^:?*[\\\x00-\x1f\x7f]/.test(n)) return "branchValidation.chars";
+  if (n.includes("..") || n.includes("@{") || n.includes("//")) return "branchValidation.sequences";
+  if (/^[/.-]|[/.]$/.test(n) || n.endsWith(".lock") || n.includes("/.")) return "branchValidation.edges";
+  if (n === "@" || n === "HEAD") return "branchValidation.reserved";
+  if (base && n === base) return "branchValidation.sameAsBase";
   return null;
 }
 

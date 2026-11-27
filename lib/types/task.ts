@@ -5,9 +5,10 @@ export type StepStatus = "done" | "running" | "waiting" | "decision";
 export type ChainNode =
   | { kind: "prompt"; promptId: string; label?: string }
   | { kind: "commit"; sha: string; label: string }
-  | { kind: "running"; label: string }
-  /** Placeholder in a not-yet-started plan: what this lane is expected to produce. */
-  | { kind: "planned"; label: string };
+  /** `note`: what Claude is doing right now (rendered as "Çalışıyor… {note}" in the UI language). */
+  | { kind: "running"; note?: string }
+  /** Placeholder / note in a lane; without a label it renders as "waiting" in the UI language. */
+  | { kind: "planned"; label?: string };
 
 export interface PendingDecision {
   id: string;

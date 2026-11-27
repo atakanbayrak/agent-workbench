@@ -8,6 +8,10 @@ next-env.d.ts
 .env*.local
 .env
 
+# IDE / editor
+.idea/
+.vscode/
+
 # local data
 *.sqlite
 *.db

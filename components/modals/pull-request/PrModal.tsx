@@ -6,6 +6,8 @@ import { textValue } from "../../../lib/motif";
 import { Field, FieldHint } from "../../shared/Field";
 import MotifTextarea from "../../shared/MotifTextarea";
 import styles from "./Pr.module.css";
+import { useT } from "../../providers/I18nProvider";
+import { t as tStatic } from "../../../lib/i18n";
 
 export interface PrTarget {
   issueKey: string;
@@ -36,10 +38,11 @@ interface Props {
 const post = (body: object) =>
   fetch("/api/github/pr", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
     .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }))
-    .catch(() => ({ ok: false, data: { error: "Sunucuya ulaşılamadı." } }));
+    .catch(() => ({ ok: false, data: { error: tStatic("common.serverUnreachable") } }));
 
 /** Title + description (prefilled from the task), then push + `gh pr create`. */
 export default function PrModal({ open, target, jiraConnected, onClose, onRunInTerminal, onOpened }: Props) {
+  const t = useT();
   const [loaded, setLoaded] = useState(false);
   const [checks, setChecks] = useState<Checks | null>(null);
   const [title, setTitle] = useState("");
@@ -51,7 +54,7 @@ export default function PrModal({ open, target, jiraConnected, onClose, onRunInT
 
   const load = async () => {
     const { ok, data } = await post({ action: "draft", ...target });
-    if (!ok) setError(data.error ?? "PR bilgisi hazırlanamadı.");
+    if (!ok) setError(data.error ?? t("pr.draftError"));
     else {
       setChecks(data.checks);
       setTitle((t) => t || data.title);
@@ -73,41 +76,41 @@ export default function PrModal({ open, target, jiraConnected, onClose, onRunInT
     setError(null);
     const { ok, data } = await post({ action: "create", ...target, title, body, draft, jiraComment });
     setBusy(false);
-    if (!ok) return setError(data.error ?? "PR açılamadı.");
+    if (!ok) return setError(data.error ?? t("pr.openError"));
     onOpened({ number: data.number, url: data.url, jira: data.jira });
   };
 
   const blocker = !checks
     ? null
     : !checks.ghInstalled
-      ? { text: "GitHub CLI (gh) yüklü değil.", action: "Terminalde kur", command: "brew install gh" }
+      ? { text: t("pr.ghMissing"), action: t("common.installInTerminal"), command: "brew install gh" }
       : !checks.ghLoggedIn
-        ? { text: "GitHub'a giriş yapılmamış.", action: "Terminalde giriş yap", command: "gh auth login --hostname github.com --web --git-protocol ssh" }
+        ? { text: t("pr.ghLoggedOut"), action: t("common.loginInTerminal"), command: "gh auth login --hostname github.com --web --git-protocol ssh" }
         : checks.uncommitted > 0
-          ? { text: `${checks.uncommitted} commit'lenmemiş değişiklik var — önce değişiklik onayından commit'le.` }
+          ? { text: t("pr.uncommitted", { n: checks.uncommitted }) }
           : checks.commits === 0
-            ? { text: `Branch'te ${target.base}'e göre commit yok.` }
+            ? { text: t("pr.noCommits", { base: target.base }) }
             : null;
 
   const existing = checks?.existing;
   return (
     <Modal
       open={open}
-      title={existing ? `PR #${existing.number} zaten açık` : "Pull request aç"}
+      title={existing ? t("pr.existsTitle", { n: existing.number }) : t("pr.title")}
       subtitle={`${target.issueKey} · ${target.base} ← ${target.branch}`}
       size="lg"
       onClose={onClose}
       buttons={
         existing
           ? [
-              <Button key="close" label="Kapat" shape="outline" variant="secondary" onClick={onClose} />,
-              <Button key="use" label="Bu PR'ı kaydet" onClick={() => onOpened(existing)} />,
+              <Button key="close" label={t("common.close")} shape="outline" variant="secondary" onClick={onClose} />,
+              <Button key="use" label={t("pr.saveExisting")} onClick={() => onOpened(existing)} />,
             ]
           : [
-              <Button key="cancel" label="Vazgeç" shape="outline" variant="secondary" onClick={onClose} />,
+              <Button key="cancel" label={t("common.cancel")} shape="outline" variant="secondary" onClick={onClose} />,
               <Button
                 key="open"
-                label={busy ? "Push + PR açılıyor…" : draft ? "Draft PR aç" : "PR aç"}
+                label={busy ? t("pr.opening") : draft ? t("pr.openDraft") : t("pr.open")}
                 disabled={busy || !loaded || Boolean(blocker) || !title.trim()}
                 onClick={submit}
               />,
@@ -115,7 +118,7 @@ export default function PrModal({ open, target, jiraConnected, onClose, onRunInT
       }
     >
       <div className="stack-lg">
-        {!loaded && <p className="muted small">Hazırlanıyor…</p>}
+        {!loaded && <p className="muted small">{t("common.preparing")}</p>}
         {blocker && (
           <div className={styles.notice}>
             <span>{blocker.text}</span>
@@ -126,7 +129,7 @@ export default function PrModal({ open, target, jiraConnected, onClose, onRunInT
         )}
         {existing ? (
           <p className="small">
-            Bu branch için açık bir PR var:{" "}
+            {t("pr.existing")}{" "}
             <a href={existing.url} target="_blank" rel="noreferrer">
               {existing.url}
             </a>
@@ -134,24 +137,23 @@ export default function PrModal({ open, target, jiraConnected, onClose, onRunInT
         ) : (
           loaded && (
             <>
-              <Field label="Başlık">
+              <Field label={t("pr.titleLabel")}>
                 <InputText value={title} onChange={(v) => setTitle(textValue(v))} maxLength={300} />
               </Field>
-              <Field label="Açıklama (Markdown)">
+              <Field label={t("pr.body")}>
                 <MotifTextarea key={loaded ? "ready" : "loading"} defaultValue={body} onChange={setBody} rows={12} />
               </Field>
-              <Checkbox size="sm" label="Draft PR olarak aç" checked={draft} onChange={(v) => setDraft(Boolean(v))} />
+              <Checkbox size="sm" label={t("pr.draft")} checked={draft} onChange={(v) => setDraft(Boolean(v))} />
               {jiraConnected && (
                 <Checkbox
                   size="sm"
-                  label={`Jira'da ${target.issueKey} issue'suna PR linkini yorum olarak ekle`}
+                  label={t("pr.jiraComment", { key: target.issueKey })}
                   checked={jiraComment}
                   onChange={(v) => setJiraComment(Boolean(v))}
                 />
               )}
               <FieldHint>
-                Branch <code>origin</code>&apos;a push edilir, PR senin GitHub hesabınla (<code>gh</code>) açılır. Kurulum/giriş
-                sonrası bu pencereye dönünce durum kendiliğinden yenilenir.
+                {t("pr.hint")}
               </FieldHint>
             </>
           )

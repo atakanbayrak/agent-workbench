@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { t } from "../../../lib/i18n";
 
 export interface DirEntry {
   name: string;
@@ -33,10 +34,10 @@ export function useDirectoryListing(start: string | undefined) {
         if (showHidden) qs.set("hidden", "1");
         const res = await fetch(`/api/local/dirs?${qs}`, { cache: "no-store" });
         const data = await res.json();
-        if (!res.ok) setError(data.error ?? "Klasör okunamadı.");
+        if (!res.ok) setError(data.error ?? t("folder.readError"));
         else setListing(data as DirListing);
       } catch {
-        setError("Sunucuya ulaşılamadı.");
+        setError(t("common.serverUnreachable"));
       } finally {
         setLoading(false);
       }

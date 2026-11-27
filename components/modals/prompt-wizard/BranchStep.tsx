@@ -4,6 +4,7 @@ import { selectValue, textValue } from "../../../lib/motif";
 import type { BranchInfo } from "../../../lib/types";
 import { Field, FieldHint, FieldRow } from "../../shared/Field";
 import styles from "./PromptWizard.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   /** The project's branches (or sample ones when no project is selected). */
@@ -16,10 +17,11 @@ interface Props {
 
 /** Wizard step: which branch to start from and the new branch's name. */
 export default function BranchStep({ baseOptions, fromProject, branch, error, onChange }: Props) {
+  const t = useT();
   return (
     <div className="stack-lg">
       <FieldRow>
-        <Field label="Hangi branch'ten alınacak?">
+        <Field label={t("wizard.baseBranch")}>
           <Select
             size="sm"
             data={baseOptions}
@@ -28,7 +30,7 @@ export default function BranchStep({ baseOptions, fromProject, branch, error, on
             onChange={(v) => onChange({ ...branch, base: selectValue(v) ?? branch.base })}
           />
         </Field>
-        <Field label="Yeni branch adı" error={error}>
+        <Field label={t("wizard.newBranch")} error={error}>
           <InputText
             size="sm"
             value={branch.name}
@@ -44,9 +46,8 @@ export default function BranchStep({ baseOptions, fromProject, branch, error, on
         <span className="mono accent">{branch.name || "…"}</span>
       </div>
       <FieldHint>
-        Çalıştırıldığında bu iş için <code>{branch.base}</code>&apos;den ayrı bir git worktree ve branch açılır; paralel işler
-        birbirini etkilemez.{" "}
-        {fromProject ? "Branch listesi proje repo'sundan okunuyor." : "Proje klasörü seçilmediği için örnek branch'ler gösteriliyor."}
+        {t("wizard.branchHint", { base: branch.base })}{" "}
+        {fromProject ? t("wizard.branchesFromRepo") : t("wizard.branchesSample")}
       </FieldHint>
     </div>
   );

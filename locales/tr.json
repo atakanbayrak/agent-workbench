@@ -1,0 +1,212 @@
+{
+  "meta": { "description": "Jira veya kendi işlerini Claude agent ile çalıştır, graph üzerinde izle, review et." },
+  "common": {
+    "back": "Geri", "close": "Kapat", "cancel": "Vazgeç", "next": "İleri", "connect": "Bağla", "disconnect": "Bağlantıyı kes",
+    "change": "Değiştir", "refresh": "Yenile", "select": "Seç", "loading": "Yükleniyor…", "preparing": "Hazırlanıyor…",
+    "later": "Sonra", "connected": "bağlı", "notConnected": "bağlı değil", "serverUnreachable": "Sunucuya ulaşılamadı.",
+    "openInIde": "IDE'de aç", "reviewInIde": "IDE'de incele", "prompt": "Prompt", "branch": "Branch", "step": "Adım {n}",
+    "loginInTerminal": "Terminalde giriş yap", "installInTerminal": "Terminalde kur", "sample": "örnek", "none": "—"
+  },
+  "priority": { "Yüksek": "Yüksek", "Orta": "Orta", "Düşük": "Düşük" },
+  "source": { "all": "Hepsi", "jira": "Jira işleri", "custom": "Özel işler" },
+  "navbar": {
+    "pickProject": "Proje klasörü seç", "pickProjectTitle": "Workbench'in çalışacağı proje klasörünü seç",
+    "projectNotFound": "Proje bulunamadı", "notGitRepo": "git repo değil", "settings": "Ayarlar", "manageConnections": "Bağlantıları yönet"
+  },
+  "sidebar": {
+    "title": "Açık İşler", "custom": "Özel", "running": "Çalışıyor", "refreshJira": "Jira'dan yenile", "newIssue": "Yeni iş",
+    "search": "Ara veya issue anahtarı (ör. WEB-12)", "jiraSample": "Jira bağlı değil — Jira işleri örnek veri.",
+    "jiraLoading": "Jira işleri yükleniyor…", "jiraError": "Jira: {message}", "noCustom": "Henüz özel iş yok.", "noMatch": "Eşleşen iş yok.",
+    "firstIssue": "İlk işini oluştur", "taskDefinition": "Görev tanımı · {key}",
+    "noPlan": "Bu iş için henüz plan yok. Agent'a ne yaptırmak istediğini yaz; adımları Claude çıkarır.", "createPrompt": "Prompt oluştur"
+  },
+  "center": {
+    "tabGraph": "Graph", "tabTimeline": "Zaman çizelgesi", "tabContext": "Context", "comingSoon": "{view} görünümü sonraki adımlarda eklenecek.",
+    "counts": "{prompts} prompt · {commits} commit · {decisions} karar", "progress": "{done}/{total} adım tamam",
+    "taskDefinition": "Görev tanımı", "reset": "Sıfırla", "stop": "Durdur", "run": "Çalıştır", "preparing": "Hazırlanıyor…",
+    "startClaude": "Claude'u başlat", "starting": "Başlatılıyor…", "showTerminal": "Terminali göster", "done": "Tamamlandı",
+    "pickIssue": "Soldan bir iş seç ya da yeni bir iş oluştur.", "noPlanTitle": "Bu iş için henüz plan yok",
+    "noPlanCenter": "Prompt yaz, adımlara böl ve onayla. Onaylanan adımlar burada graph olarak görünür.",
+    "noPlanSidebar": "Sol paneldeki “Prompt oluştur” ile prompt yaz ve adımları onayla. Onaylanan adımlar burada graph olarak görünür.",
+    "decisionHistory": "Karar geçmişi", "decisionCount": "{n} karar", "decisionPending": " · {n} bekliyor", "inspect": "İncele"
+  },
+  "graph": {
+    "mainPrompt": "ana prompt", "splitInto": "{n} adıma bölündü", "waitingToRun": " · çalıştırılmayı bekliyor",
+    "running": "Çalışıyor…", "runningNote": "Çalışıyor… {note}", "waiting": "bekliyor", "revisits": "Bu adıma {n} kez geri dönüldü",
+    "decisionHead": "KARAR BEKLİYOR · {id} · {n} seçenek", "inspectDecision": "Kararı incele",
+    "reviewStep": "Değişiklik onayı", "reviewPending": "DEĞİŞİKLİK ONAYI BEKLİYOR", "reviewApproved": "ONAYLANDI · COMMIT BEKLİYOR",
+    "reviewUncommitted": "ONAYLANDI · COMMIT'LENMEDİ", "filesChanged": "{n} dosya değişti.", "commitButton": "Commit…",
+    "inspectChanges": "Değişiklikleri incele", "ide": "IDE", "revising": "{id} · revize ediliyor", "approved": "Onaylandı",
+    "commit": "Commit", "openPr": "PR aç · {base} ← {head}"
+  },
+  "terminal": {
+    "title": "Terminal", "connecting": "Bağlanıyor…", "connected": "Bağlı", "exited": "Oturum kapandı", "error": "Hata",
+    "height": "Terminal yüksekliği", "newSession": "Yeni oturum", "hide": "Gizle (oturum açık kalır)",
+    "unreachable": "Terminal sunucusuna ulaşılamadı.", "sessionClosed": "oturum kapandı"
+  },
+  "wizard": {
+    "title": "Görev planı", "stepPrompt": "Prompt", "stepItems": "Adımlar", "stepBranch": "Branch", "stepReview": "Onay",
+    "issueDescription": "İş açıklaması", "promptLabel": "Agent'a ne yaptırmak istiyorsun?",
+    "promptPlaceholder": "Örn. Drawer'ı temel alarak erişilebilir bir Offcanvas bileşeni yaz. useModalOverlay hook'unu kullan.",
+    "ccMethod": "Adımları Claude Code çıkaracak",
+    "ccExplain": "“İleri” dediğinde alttaki terminalde kendi Claude Code oturumun plan modunda açılır: kodu okur, hiçbir dosyayı değiştirmez ve adımları buraya gönderir. Adımlar gelince bu pencere kendiliğinden açılır.",
+    "projectFolder": "Proje klasörü:", "noFolder": "Proje klasörü seçilmedi — Claude kodu görmeden planlar.", "pickFolder": "Proje klasörü seç",
+    "apiMethod": "Adımları Claude API çıkaracak", "apiWorking": "Claude prompt'u adımlara bölüyor…",
+    "apiExplain": "“İleri” dediğinde Claude prompt'u adımlara böler; sonraki ekranda onaylarsın.",
+    "needLogin": "Adımları Claude çıkarır. Önce terminalde Claude Code'a giriş yap (şirket hesabınla, SSO).",
+    "ccWorking": "Claude Code terminalde adımları çıkarıyor…", "askCc": "Claude Code ile adımları çıkar", "askApi": "Claude ile adımları çıkar",
+    "claudeWorking": "Claude çalışıyor…", "restart": "Yeniden başlat", "approveN": "Onayla ({n})", "saveGraph": "Onayla ve graph'ı oluştur",
+    "itemsHint": "Claude bu adımları çıkardı. Kontrol edip onayla; onaylanmayan adımlar plana girmez.",
+    "unapproveAll": "Onayları kaldır", "approveAll": "Tümünü onayla", "generating": "Oluşturuluyor…", "askAgain": "Claude'a yeniden sor",
+    "stepPlaceholder": "Adım açıklaması", "addStep": "Adım ekle", "baseBranch": "Hangi branch'ten alınacak?", "newBranch": "Yeni branch adı",
+    "branchHint": "Çalıştırıldığında bu iş için {base}'den ayrı bir git worktree ve branch açılır; paralel işler birbirini etkilemez.",
+    "branchesFromRepo": "Branch listesi proje repo'sundan okunuyor.", "branchesSample": "Proje klasörü seçilmediği için örnek branch'ler gösteriliyor.",
+    "approvedSteps": "Onaylanan adımlar · {n}", "reviewHint": "Kaydettiğinde iş akışı graph olarak görünür ve “Çalıştır”ı bekler.",
+    "doneTitle": "Plan onaylandı", "doneText": "İş akışı graph'ı oluşturuldu; “Çalıştır”ı bekliyor.",
+    "stepsError": "Adımlar oluşturulamadı.", "planningError": "Planlama başlatılamadı.", "sessionLost": "Oturum bulunamadı."
+  },
+  "branchValidation": {
+    "required": "Branch adı gerekli.", "tooLong": "Branch adı en fazla 100 karakter olabilir.", "spaces": "Branch adında boşluk olamaz.",
+    "chars": "Branch adında ~ ^ : ? * [ \\ karakterleri olamaz.", "sequences": "Branch adında “..”, “@{” veya “//” olamaz.",
+    "edges": "Branch adı “/”, “.” veya “-” ile başlayamaz, “/” veya “.” ile bitemez.", "reserved": "Bu ad kullanılamaz.",
+    "sameAsBase": "Yeni branch, başlangıç branch'iyle aynı olamaz."
+  },
+  "newIssue": {
+    "title": "Yeni iş oluştur", "subtitle": "Jira'ya bağlı olmayan yerel bir iş · {key}", "create": "Oluştur", "summary": "Başlık *",
+    "summaryRequired": "Başlık gerekli.", "summaryPlaceholder": "Örn. Offcanvas bileşeni oluştur", "type": "Tür", "priority": "Öncelik",
+    "description": "Açıklama", "descriptionPlaceholder": "İşin bağlamı, kabul kriterleri, ilgili dosyalar…"
+  },
+  "taskDefinition": {
+    "title": "Görev tanımı", "editPlan": "Planı düzenle", "steps": "Adımlar · {n}", "approvedAt": "{date} tarihinde onaylandı.",
+    "locked": " Agent çalıştığı için plan artık düzenlenemez."
+  },
+  "connections": {
+    "title": "Bağlantılar", "subtitle": "Hesaplarını bağla. Durum birkaç saniyede bir kendiliğinden güncellenir.",
+    "aiTitle": "Yapay zekâ asistanı seç", "aiSubtitle": "Görevleri çalıştıracak modeli seç.",
+    "claudeTitle": "Claude'u bağla", "claudeSubtitle": "Anthropic API anahtarınla bağlan.",
+    "jiraTitle": "Jira'yı bağla", "jiraSubtitle": "Sana atanmış işler sol panele gelir.",
+    "verifying": "Doğrulanıyor…", "verifyConnect": "Doğrula ve bağla", "failed": "Bağlantı kurulamadı.",
+    "ccName": "Claude Code (terminal)", "ccMissing": "Claude Code bu bilgisayarda bulunamadı", "loggedOut": "Giriş yapılmamış", "loggedIn": "Giriş yapılmış",
+    "ccNote": "Şirket koltuğunla (e-posta / SSO) giriş yaparsın; Claude Code'u alttaki terminalde kullanırsın. Giriş yaptığında burası birkaç saniye içinde kendiliğinden güncellenir.",
+    "ccInstallPrefix": "Kurulum için", "ccInstallLink": "Claude Code kurulum sayfasına", "ccInstallSuffix": "bak, sonra “Yenile”ye bas.",
+    "apiName": "Claude API (opsiyonel)", "apiConnected": "{provider} bağlı · {detail}", "apiNotConnected": "Bağlı değil — Claude Platform (API) hesabınız yoksa gerekmez",
+    "jiraConnected": "Bağlı · {detail}", "jiraNotConnected": "Bağlı değil — özel işlerle çalışabilirsin",
+    "githubName": "GitHub (gh CLI)", "githubMissing": "gh yüklü değil — PR açmak için gerekli", "githubLoggedOut": "Giriş yapılmamış — PR açmak için gerekli",
+    "providerConnected": "Bağlı", "providerAvailable": "Kullanılabilir", "providerSoon": "Yakında",
+    "apiKey": "Anthropic API anahtarı", "apiKeyHintPrefix": "Anahtarı", "apiKeyHintLink": "Claude Console → API Keys",
+    "apiKeyHintSuffix": "sayfasından oluşturabilirsin. Anahtar Anthropic'e bir model listesi isteğiyle doğrulanır ve yalnızca bu projedeki .env.local dosyasına ANTHROPIC_API_KEY olarak yazılır; tarayıcıda saklanmaz.",
+    "jiraUrl": "Jira adresi", "jiraUrlPlaceholder": "sirket.atlassian.net", "jiraEmail": "Atlassian e-posta adresin", "jiraEmailPlaceholder": "ad.soyad@sirket.com",
+    "jiraToken": "API token", "jiraHintPrefix": "Token'ı", "jiraHintLink": "Atlassian hesabı → Güvenlik → API token'ları",
+    "jiraHintSuffix": "sayfasından oluştur. Bilgiler Jira'ya bir “ben kimim” isteğiyle doğrulanır ve yalnızca bu projedeki .env.local dosyasına yazılır. Uygulama yalnızca sana atanmış işleri okur; PR açınca (istersen) issue'ya yorum ekler."
+  },
+  "settings": {
+    "title": "Ayarlar", "subtitle": "Değişiklikler hemen uygulanır ve bu tarayıcıda saklanır.",
+    "language": "Dil / Language", "languageDescription": "Arayüzün dili. Motif bileşenleri ve sunucu mesajları da bu dili kullanır.",
+    "folder": "Proje klasörü", "folderDescription": "Claude Code'un çalışacağı repo'nun tam yolu. Planlama burada yapılır; her iş için buradan worktree açılır.",
+    "notSelected": "Seçilmedi", "jiraProject": "Jira projesi", "jiraProjectDescription": "Bu projede sana atanmış, bitmemiş (To Do + In Progress) işler sol panele gelir.",
+    "pickProject": "Proje seç", "projectsError": "Projeler alınamadı.", "connectJiraFirst": "Proje seçmek için önce Jira'yı bağla.",
+    "placement": "Prompt oluşturma", "placementDescription": "Plan olmayan bir iş seçildiğinde “Prompt oluştur” butonu nerede görünsün? İkisi de aynı görev planı penceresini açar.",
+    "placementCenter": "Ekranın ortasında", "placementCenterHint": "Plan yokken orta alanda büyük bir “Prompt oluştur” kartı görünür.",
+    "placementSidebar": "Sol panelin altında", "placementSidebarHint": "Buton sol panelin altında durur; orta alan yalnızca bilgi gösterir."
+  },
+  "folder": {
+    "title": "Proje klasörünü seç", "subtitle": "Workbench bu repo'da çalışır: planlama, worktree'ler ve IDE.", "selectName": "Seç: {name}",
+    "home": "Ana klasör", "up": "Üst klasör", "empty": "Alt klasör yok.", "truncated": "İlk 500 klasör gösteriliyor.",
+    "pastePath": "Yolu yapıştır: ~/repo/proje", "go": "Git", "showHidden": "Gizli klasörleri göster", "notGit": "Bu klasör bir git repo'su değil.",
+    "hint": "Klasöre tıklayarak içine gir; doğru repo'dayken “Seç”e bas.", "readError": "Klasör okunamadı.", "projectReadError": "Proje okunamadı."
+  },
+  "decision": {
+    "title": "Karar · {id}", "send": "Kararı gönder", "sending": "Gönderiliyor…", "claudeAsks": "Claude soruyor", "options": "Seçenekler",
+    "custom": "Kendi cevabımı yazacağım", "answer": "Cevabın", "answerPlaceholder": "Claude'a ne yapmasını istediğini yaz.",
+    "historyTitle": "Karar geçmişi", "historyCount": "{n} karar", "historyAnswer": "Cevap",
+    "historyPending": "Cevap bekleniyor — graph'taki “Kararı incele”den cevaplayabilirsin."
+  },
+  "review": {
+    "commitTitle": "Commit", "title": "Değişiklik onayı · {id}", "subtitle": "{key} · {files} dosya · +{added} −{deleted}",
+    "skipCommit": "Şimdilik commit'leme", "commit": "Commit'le", "committing": "Commit'leniyor…", "sendToClaude": "Claude'a gönder",
+    "requestChanges": "Değişiklik iste…", "approve": "Değişiklikleri onayla", "summary": "Claude'un özeti", "noChanges": "Commit'lenmemiş değişiklik yok.",
+    "newFile": "yeni", "whatToChange": "Ne değişmeli?", "changesPlaceholder": "Örn. 1. adımdaki loading tipini Size5 yap, testleri de buna göre güncelle.",
+    "commitMessage": "Commit mesajı", "commitHint": "Tüm değişiklikler tek commit olarak atılır (Prompt-Id: P1, Steps trailer'larıyla). Push edilmez.",
+    "hint": "Kodu IDE'de inceleyebilirsin. Değişiklik istersen Claude gerekirse önceki adımlara dönüp düzeltir ve yeniden onaya getirir."
+  },
+  "reviewItem": {
+    "subtitle": "{done}/{total} adım · {files} dosya · +{added} −{deleted}", "openPr": "PR aç", "goToTask": "Göreve git", "noChanges": "Değişiklik yok."
+  },
+  "reviewStatus": {
+    "pending": "Onay bekliyor", "changes-requested": "Revize ediliyor", "approved": "Commit bekliyor", "uncommitted": "Commit'lenmedi",
+    "committed": "PR bekliyor", "pr-opened": "PR açıldı"
+  },
+  "pr": {
+    "title": "Pull request aç", "existsTitle": "PR #{n} zaten açık", "saveExisting": "Bu PR'ı kaydet", "opening": "Push + PR açılıyor…",
+    "openDraft": "Draft PR aç", "open": "PR aç", "ghMissing": "GitHub CLI (gh) yüklü değil.", "ghLoggedOut": "GitHub'a giriş yapılmamış.",
+    "uncommitted": "{n} commit'lenmemiş değişiklik var — önce değişiklik onayından commit'le.", "noCommits": "Branch'te {base}'e göre commit yok.",
+    "existing": "Bu branch için açık bir PR var:", "titleLabel": "Başlık", "body": "Açıklama (Markdown)", "draft": "Draft PR olarak aç",
+    "jiraComment": "Jira'da {key} issue'suna PR linkini yorum olarak ekle",
+    "hint": "Branch origin'e push edilir, PR senin GitHub hesabınla (gh) açılır. Kurulum/giriş sonrası bu pencereye dönünce durum kendiliğinden yenilenir.",
+    "draftError": "PR bilgisi hazırlanamadı.", "openError": "PR açılamadı."
+  },
+  "reset": {
+    "title": "{key} işini sıfırla", "subtitle": "Graph'ın oluştuğu ana döner: plan ve adımlar kalır, çalıştırmadan doğan her şey silinir.",
+    "resetting": "Sıfırlanıyor…", "reset": "Sıfırla", "checking": "Kontrol ediliyor…",
+    "session": "Claude oturumu, adım durumları ve karar geçmişi silinir; terminal yeni bir oturumla açılır.",
+    "worktree": "Worktree silinir — {n} commit'lenmemiş dosya değişikliği gider.", "noWorktree": "Worktree zaten yok.",
+    "branchKept": "{branch} uzak sunucuya push edilmiş; branch ve {n} commit'i korunur.", "branchDeleted": "{branch} branch'i silinir — üzerindeki {n} commit gider.",
+    "hint": "Bu işlem geri alınamaz. Sonra “Çalıştır” ile işi baştan başlatabilirsin.", "previewError": "Kontrol edilemedi."
+  },
+  "restart": {
+    "title": "Önceki çalışmadan kalan değişiklikler var", "subtitle": "{n} dosya commit'lenmemiş", "keep": "Koruyarak başlat",
+    "discard": "Geri al ve baştan başlat",
+    "hint": "“Geri al” bu worktree'deki commit'lenmemiş tüm değişiklikleri ve yeni dosyaları siler; geri getirilemez. Daha önce onaylayıp commit'lediklerin korunur. Terminal yeni bir oturumla açılır, önceki Claude oturumu kapanır."
+  },
+  "right": {
+    "reviewTab": "Review bekliyor · {n}", "prTab": "PR açıldı · {n}", "noReviews": "İncelemeye gelen iş yok.",
+    "githubSample": "GitHub bağlı değil — örnek PR'lar. Bağlantılar'dan GitHub'ı bağla.", "pickRepo": "Repo seç", "mine": "Sadece benim açtıklarım",
+    "pickRepoHint": "Açık PR'larını görmek istediğin repo'yu seç.", "noPrs": "Açık PR yok.", "openOnGithub": "GitHub'da aç",
+    "draft": "Draft", "approved": "Onaylandı", "changesRequested": "Değişiklik istendi", "reviewRequired": "Review bekliyor",
+    "minutesAgo": "{n} dk önce", "hoursAgo": "{n} sa önce", "daysAgo": "{n} gün önce", "reposError": "Repo'lar alınamadı.", "prsError": "PR'lar alınamadı."
+  },
+  "toast": {
+    "prOpened": "PR #{n} açıldı.", "jiraCommented": "{key} issue'suna PR linki eklendi.", "jiraCommentFailed": "Jira yorumu eklenemedi: {message}",
+    "pickFolderFirst": "Önce proje klasörünü seç.", "loginClaudeFirst": "Önce terminalde Claude Code'a giriş yap.", "runFailed": "Çalıştırılamadı",
+    "ideFailedAfterWorktree": "Worktree hazır, ama IDE açılamadı: {message}", "claudeStartFailed": "Claude başlatılamadı.",
+    "claudeStarting": "Claude Code terminalde başlıyor. İlk açılışta klasöre güven ve MCP sorularını onayla.", "ideFailed": "IDE açılamadı.",
+    "decisionWaiting": "Karar bekleniyor (adım {step}). Graph'ta “Kararı incele”.", "reviewReady": "Tüm adımlar bitti — değişiklikler onayını bekliyor.",
+    "stepsReady": "{key} için adımlar hazır. Onayını bekliyor.", "ccDetected": "Claude Code girişi algılandı.", "ccLoggedOut": "Claude Code oturumu kapandı.",
+    "jiraConnected": "Jira bağlandı; işlerin yükleniyor.", "claudeConnected": "Claude bağlandı.", "claudeDisconnected": "Claude bağlantısı kaldırıldı.",
+    "issueCreated": "{key} oluşturuldu.", "planningStarted": "Claude Code terminalde adımları çıkarıyor. Hazır olunca plan penceresi açılacak.",
+    "decisionFailed": "Karar gönderilemedi.", "decisionSent": "Karar Claude'a iletildi.", "approveFailed": "Onaylanamadı.", "sendFailed": "Gönderilemedi.",
+    "changesSent": "İstek Claude'a iletildi; revize edip yeniden onaya getirecek.", "commitFailed": "Commit atılamadı.", "committed": "Commit atıldı.",
+    "leftUncommitted": "Değişiklikler commit'lenmeden bırakıldı.", "worktreeCleaned": "Worktree temizlendi.", "discardFailed": "Değişiklikler geri alınamadı.",
+    "resetFailed": "Sıfırlanamadı.", "resetKeptBranch": "{key} sıfırlandı. Branch push edilmiş olduğu için korundu.",
+    "resetDone": "{key} sıfırlandı; graph çalıştırılmayı bekliyor.", "projectFolder": "Proje klasörü: {path}", "jiraIssuesError": "Jira işleri alınamadı.",
+    "worktreeReady": "{state}; {ide} açılıyor.", "worktreeCreated": "Worktree oluşturuldu", "worktreeExisted": "Worktree zaten vardı"
+  },
+  "errors": {
+    "localOnly": "Yalnızca bu uygulamadan, localhost üzerinden kullanılabilir.", "promptEmpty": "Prompt boş olamaz.", "promptTooLong": "Prompt çok uzun.",
+    "projectFolderNotFound": "Proje klasörü bulunamadı: {path}", "projectNotFound": "Proje klasörü bulunamadı.", "terminalLocalOnly": "Terminal yalnızca bu uygulamadan, localhost üzerinden açılabilir.",
+    "terminalStart": "Terminal sunucusu başlatılamadı: {message}", "planningSessionNotFound": "Planlama oturumu bulunamadı veya süresi doldu.",
+    "folderNotFound": "Klasör bulunamadı.", "folderNotFoundPath": "Klasör bulunamadı: {path}", "folderUnreadable": "Klasör okunamadı (izin yok olabilir): {path}",
+    "worktreeNotFound": "Worktree bulunamadı.", "notAppWorktree": "Bu klasör uygulamanın açtığı bir worktree değil.", "pickFolderFirst": "Önce proje klasörünü seç.",
+    "planBranchMissing": "Planda branch bilgisi eksik.", "worktreeOpenFailed": "Worktree açılamadı: {message}", "missingInfo": "Eksik bilgi.",
+    "apiKeyRequired": "API anahtarı gerekli.", "apiKeyInvalid": "Anahtar geçersiz. Anthropic anahtarı reddetti.", "apiKeyNoModels": "Bu anahtarın Models API'ye erişim izni yok.",
+    "rateLimited": "Rate limit'e takıldı, biraz sonra tekrar dene.", "anthropicUnreachable": "Anthropic API'ye ulaşılamadı. İnternet bağlantını kontrol et.",
+    "anthropicError": "Anthropic API hatası ({status}).", "jiraUrlInvalid": "Geçerli bir Jira adresi gir (ör. sirket.atlassian.net).",
+    "jiraCredentialsRequired": "E-posta ve API token gerekli.", "jiraSiteNotFound": "{url} adresinde bir Jira sitesi bulunamadı.", "jiraNotConnected": "Jira bağlı değil.",
+    "jiraProjectInvalid": "Geçersiz proje anahtarı.", "jiraHttps": "Jira adresi https olmalı.", "jiraUnreachable": "Jira'ya ulaşılamadı. Adresi ve bağlantını kontrol et.",
+    "jiraRejected": "Jira e-posta/API token'ı reddetti.", "jiraForbidden": "Bu hesabın bu işlem için yetkisi yok.", "jiraError": "Jira hatası ({status}){detail}",
+    "githubNotConnected": "GitHub bağlı değil.", "reposFailed": "Repo'lar alınamadı: {message}", "repoInvalid": "Geçersiz repo adı.", "prsFailed": "PR'lar alınamadı: {message}",
+    "taskWorktreeNotFound": "Görevin worktree'si bulunamadı.", "ghMissing": "GitHub CLI (gh) yüklü değil.", "ghLoggedOut": "GitHub'a giriş yapılmamış (gh auth login).",
+    "uncommittedFirst": "Commit'lenmemiş değişiklikler var; önce commit'le.", "noCommitsVsBase": "Branch'te {base}'e göre commit yok.", "prTitleEmpty": "PR başlığı boş olamaz.",
+    "pushFailed": "Push başarısız: {message}", "prFailed": "PR açılamadı: {message}", "prReadFailed": "PR açıldı ama bilgisi okunamadı.",
+    "worktreeMissingRunFirst": "Worktree bulunamadı. Önce Çalıştır.", "planNoSteps": "Planda adım yok.",
+    "executionNotFoundRestarted": "Çalıştırma oturumu bulunamadı (uygulama yeniden başlatılmış olabilir).", "executionNotFound": "Çalıştırma oturumu bulunamadı.",
+    "approveFirst": "Önce değişiklikleri onayla.", "alreadyCommitted": "Zaten commit'lendi.", "commitMessageEmpty": "Commit mesajı boş olamaz.",
+    "commitFailed": "Commit atılamadı: {message}", "decisionFailed": "Karar kaydedilemedi.", "noPendingReview": "Bekleyen bir inceleme yok.",
+    "describeChanges": "Ne değişmesi gerektiğini yaz.", "claudeNotConnected": "Claude bağlı değil.", "claudeKeyRevoked": "Claude anahtarı geçersiz veya iptal edilmiş. Bağlantıyı yenile.",
+    "claudeRefused": "Claude bu isteği planlamayı reddetti. Prompt'u değiştirip tekrar dene.", "claudeBadSteps": "Claude geçerli bir adım listesi döndürmedi. Tekrar dene.",
+    "claudeNoSteps": "Claude adım çıkaramadı. Prompt'u biraz daha açık yaz.", "ideNotFound": "IntelliJ IDEA bulunamadı. Kurulu değilse yükle ya da 'idea' komut satırı aracını etkinleştir.",
+    "branchInvalid": "Geçersiz branch adı: {name}", "baseBranchMissing": "Başlangıç branch'i bulunamadı: {base}. Repo'da bu branch yok (git fetch gerekebilir).",
+    "nothingToCommit": "Commit'lenecek değişiklik yok.", "onlyAppWorktrees": "Yalnızca uygulamanın açtığı worktree'ler sıfırlanabilir."
+  },
+  "prBody": { "summary": "Özet", "steps": "Adımlar", "decisions": "Kararlar", "footer": "Jira: {key} · Agent Workbench ile hazırlandı (Claude Code).", "jiraComment": "Pull request açıldı:" }
+}

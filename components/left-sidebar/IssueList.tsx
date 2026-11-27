@@ -2,6 +2,7 @@ import { Button } from "@motif-ui/react";
 import type { Issue } from "../../lib/types";
 import IssueCard from "./IssueCard";
 import styles from "./LeftSidebar.module.css";
+import { useT } from "../providers/I18nProvider";
 
 interface Props {
   issues: Issue[];
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export default function IssueList({ issues, selectedKey, onSelect, emptyCustom, onNewIssue }: Props) {
+  const t = useT();
   return (
     <div className={styles.list}>
       {issues.map((issue) => (
@@ -20,8 +22,8 @@ export default function IssueList({ issues, selectedKey, onSelect, emptyCustom, 
       ))}
       {issues.length === 0 && (
         <div className={styles.empty}>
-          <p className="muted small">{emptyCustom ? "Henüz özel iş yok." : "Eşleşen iş yok."}</p>
-          {emptyCustom && <Button size="sm" shape="outline" icon="add" label="İlk işini oluştur" onClick={onNewIssue} />}
+          <p className="muted small">{emptyCustom ? t("sidebar.noCustom") : t("sidebar.noMatch")}</p>
+          {emptyCustom && <Button size="sm" shape="outline" icon="add" label={t("sidebar.firstIssue")} onClick={onNewIssue} />}
         </div>
       )}
     </div>

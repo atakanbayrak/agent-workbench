@@ -7,6 +7,7 @@ import { ISSUE_TYPE_OPTIONS, PRIORITY_OPTIONS } from "../../../lib/options";
 import type { Issue, IssueType, Priority } from "../../../lib/types";
 import { Field, FieldRow } from "../../shared/Field";
 import MotifTextarea from "../../shared/MotifTextarea";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   open: boolean;
@@ -17,6 +18,7 @@ interface Props {
 
 /** Create a local (non-Jira) issue. Render with a fresh `key` per opening (useModal). */
 export default function NewIssueModal({ open, nextKey, onClose, onCreate }: Props) {
+  const t = useT();
   const [summary, setSummary] = useState("");
   const [type, setType] = useState<IssueType>("Task");
   const [priority, setPriority] = useState<Priority>("Orta");
@@ -40,25 +42,25 @@ export default function NewIssueModal({ open, nextKey, onClose, onCreate }: Prop
   return (
     <Modal
       open={open}
-      title="Yeni iş oluştur"
-      subtitle={`Jira'ya bağlı olmayan yerel bir iş · ${nextKey}`}
+      title={t("newIssue.title")}
+      subtitle={t("newIssue.subtitle", { key: nextKey })}
       size="md"
       onClose={onClose}
-      actionButton={{ text: "Oluştur", onClick: submit }}
-      alternateButton={{ text: "Vazgeç", onClick: onClose }}
+      actionButton={{ text: t("newIssue.create"), onClick: submit }}
+      alternateButton={{ text: t("common.cancel"), onClick: onClose }}
     >
       <div className="stack-lg">
-        <Field label="Başlık *" error={summaryMissing && "Başlık gerekli."}>
+        <Field label={t("newIssue.summary")} error={summaryMissing && t("newIssue.summaryRequired")}>
           <InputText
             value={summary}
             onChange={(v) => setSummary(textValue(v))}
-            placeholder="Örn. Offcanvas bileşeni oluştur"
+            placeholder={t("newIssue.summaryPlaceholder")}
             error={summaryMissing}
             maxLength={200}
           />
         </Field>
         <FieldRow>
-          <Field label="Tür">
+          <Field label={t("newIssue.type")}>
             <Select
               size="sm"
               data={ISSUE_TYPE_OPTIONS}
@@ -66,20 +68,20 @@ export default function NewIssueModal({ open, nextKey, onClose, onCreate }: Prop
               onChange={(v) => setType(selectOption(v, ISSUE_TYPE_OPTIONS) ?? type)}
             />
           </Field>
-          <Field label="Öncelik">
+          <Field label={t("newIssue.priority")}>
             <Select
               size="sm"
-              data={PRIORITY_OPTIONS}
+              data={PRIORITY_OPTIONS.map((o) => ({ ...o, label: t(`priority.${o.value}`) }))}
               value={priority}
               onChange={(v) => setPriority(selectOption(v, PRIORITY_OPTIONS) ?? priority)}
             />
           </Field>
         </FieldRow>
-        <Field label="Açıklama">
+        <Field label={t("newIssue.description")}>
           <MotifTextarea
             onChange={setDescription}
             rows={5}
-            placeholder="İşin bağlamı, kabul kriterleri, ilgili dosyalar…"
+            placeholder={t("newIssue.descriptionPlaceholder")}
           />
         </Field>
       </div>

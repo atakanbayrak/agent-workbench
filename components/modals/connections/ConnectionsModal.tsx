@@ -8,6 +8,8 @@ import ConnectionList from "./ConnectionList";
 import ProviderPicker from "./ProviderPicker";
 import JiraForm, { type JiraFormValue } from "./JiraForm";
 import { useConnectionApi } from "./useConnectionApi";
+import { useT } from "../../providers/I18nProvider";
+import type { TKey } from "../../../lib/i18n";
 
 export type ConnectionsView = "list" | "ai-providers" | "claude" | "jira";
 export type AiConnection = Connections["ai"];
@@ -23,19 +25,17 @@ interface Props {
   onRefresh: () => void;
 }
 
-const COPY: Record<ConnectionsView, { title: string; subtitle: string }> = {
-  list: {
-    title: "Bağlantılar",
-    subtitle: "Hesaplarını bağla. Durum birkaç saniyede bir kendiliğinden güncellenir.",
-  },
-  "ai-providers": { title: "Yapay zekâ asistanı seç", subtitle: "Görevleri çalıştıracak modeli seç." },
-  claude: { title: "Claude'u bağla", subtitle: "Anthropic API anahtarınla bağlan." },
-  jira: { title: "Jira'yı bağla", subtitle: "Sana atanmış işler sol panele gelir." },
+const COPY: Record<ConnectionsView, { title: TKey; subtitle: TKey }> = {
+  list: { title: "connections.title", subtitle: "connections.subtitle" },
+  "ai-providers": { title: "connections.aiTitle", subtitle: "connections.aiSubtitle" },
+  claude: { title: "connections.claudeTitle", subtitle: "connections.claudeSubtitle" },
+  jira: { title: "connections.jiraTitle", subtitle: "connections.jiraSubtitle" },
 };
 
 /** Connections overview → AI provider picker → Claude key form. Render with a fresh `key` per opening. */
 export default function ConnectionsModal(props: Props) {
   const { open, initialView = "list", connections, onClose, onChange, onRunInTerminal, onRefresh } = props;
+  const t = useT();
   const [view, setViewState] = useState<ConnectionsView>(initialView);
   const [apiKey, setApiKey] = useState("");
   const [jiraForm, setJiraForm] = useState<JiraFormValue>({ baseUrl: "", email: "", token: "" });
@@ -63,7 +63,7 @@ export default function ConnectionsModal(props: Props) {
   };
 
   const back = (to: ConnectionsView) => (
-    <Button key="back" label="Geri" shape="outline" variant="secondary" onClick={() => setView(to)} />
+    <Button key="back" label={t("common.back")} shape="outline" variant="secondary" onClick={() => setView(to)} />
   );
   const footer =
     view === "jira"
@@ -71,7 +71,7 @@ export default function ConnectionsModal(props: Props) {
           back("list"),
           <Button
             key="connect"
-            label={jira.busy ? "Doğrulanıyor…" : "Doğrula ve bağla"}
+            label={jira.busy ? t("connections.verifying") : t("connections.verifyConnect")}
             disabled={jira.busy || !jiraForm.baseUrl.trim() || !jiraForm.email.trim() || !jiraForm.token.trim()}
             onClick={connectJira}
           />,
@@ -81,17 +81,17 @@ export default function ConnectionsModal(props: Props) {
           back("ai-providers"),
           <Button
             key="connect"
-            label={claude.busy ? "Doğrulanıyor…" : "Doğrula ve bağla"}
+            label={claude.busy ? t("connections.verifying") : t("connections.verifyConnect")}
             disabled={claude.busy || !apiKey.trim()}
             onClick={connect}
           />,
         ]
       : view === "ai-providers"
         ? [back("list")]
-        : [<Button key="close" label="Kapat" onClick={onClose} />];
+        : [<Button key="close" label={t("common.close")} onClick={onClose} />];
 
   return (
-    <Modal open={open} {...COPY[view]} size="md" onClose={onClose} buttons={footer}>
+    <Modal open={open} title={t(COPY[view].title)} subtitle={t(COPY[view].subtitle)} size="md" onClose={onClose} buttons={footer}>
       {view === "list" && (
         <ConnectionList
           connections={connections}

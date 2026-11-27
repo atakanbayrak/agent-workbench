@@ -1,0 +1,212 @@
+{
+  "meta": { "description": "Run your Jira (or own) issues with a Claude agent, follow them as a graph, review them." },
+  "common": {
+    "back": "Back", "close": "Close", "cancel": "Cancel", "next": "Next", "connect": "Connect", "disconnect": "Disconnect",
+    "change": "Change", "refresh": "Refresh", "select": "Select", "loading": "Loading…", "preparing": "Preparing…",
+    "later": "Later", "connected": "connected", "notConnected": "not connected", "serverUnreachable": "Could not reach the server.",
+    "openInIde": "Open in IDE", "reviewInIde": "Review in IDE", "prompt": "Prompt", "branch": "Branch", "step": "Step {n}",
+    "loginInTerminal": "Log in in terminal", "installInTerminal": "Install in terminal", "sample": "sample", "none": "—"
+  },
+  "priority": { "Yüksek": "High", "Orta": "Medium", "Düşük": "Low" },
+  "source": { "all": "All", "jira": "Jira issues", "custom": "Custom issues" },
+  "navbar": {
+    "pickProject": "Choose project folder", "pickProjectTitle": "Choose the project folder Workbench works in",
+    "projectNotFound": "Project not found", "notGitRepo": "not a git repo", "settings": "Settings", "manageConnections": "Manage connections"
+  },
+  "sidebar": {
+    "title": "Open issues", "custom": "Custom", "running": "Running", "refreshJira": "Refresh from Jira", "newIssue": "New issue",
+    "search": "Search or issue key (e.g. WEB-12)", "jiraSample": "Jira not connected — Jira issues are sample data.",
+    "jiraLoading": "Loading Jira issues…", "jiraError": "Jira: {message}", "noCustom": "No custom issues yet.", "noMatch": "No matching issues.",
+    "firstIssue": "Create your first issue", "taskDefinition": "Task definition · {key}",
+    "noPlan": "This issue has no plan yet. Describe what the agent should do; Claude breaks it into steps.", "createPrompt": "Create prompt"
+  },
+  "center": {
+    "tabGraph": "Graph", "tabTimeline": "Timeline", "tabContext": "Context", "comingSoon": "The {view} view comes in a later step.",
+    "counts": "{prompts} prompt · {commits} commit · {decisions} decisions", "progress": "{done}/{total} steps done",
+    "taskDefinition": "Task definition", "reset": "Reset", "stop": "Stop", "run": "Run", "preparing": "Preparing…",
+    "startClaude": "Start Claude", "starting": "Starting…", "showTerminal": "Show terminal", "done": "Done",
+    "pickIssue": "Pick an issue on the left or create a new one.", "noPlanTitle": "This issue has no plan yet",
+    "noPlanCenter": "Write a prompt, split it into steps and approve them. Approved steps show up here as a graph.",
+    "noPlanSidebar": "Use “Create prompt” in the left panel to write a prompt and approve the steps. Approved steps show up here as a graph.",
+    "decisionHistory": "Decision history", "decisionCount": "{n} decisions", "decisionPending": " · {n} waiting", "inspect": "Inspect"
+  },
+  "graph": {
+    "mainPrompt": "main prompt", "splitInto": "Split into {n} steps", "waitingToRun": " · waiting to run",
+    "running": "Working…", "runningNote": "Working… {note}", "waiting": "waiting", "revisits": "Came back to this step {n} times",
+    "decisionHead": "DECISION NEEDED · {id} · {n} options", "inspectDecision": "Review decision",
+    "reviewStep": "Change review", "reviewPending": "CHANGES WAITING FOR REVIEW", "reviewApproved": "APPROVED · WAITING FOR COMMIT",
+    "reviewUncommitted": "APPROVED · NOT COMMITTED", "filesChanged": "{n} files changed.", "commitButton": "Commit…",
+    "inspectChanges": "Review changes", "ide": "IDE", "revising": "{id} · being revised", "approved": "Approved",
+    "commit": "Commit", "openPr": "Open PR · {base} ← {head}"
+  },
+  "terminal": {
+    "title": "Terminal", "connecting": "Connecting…", "connected": "Connected", "exited": "Session closed", "error": "Error",
+    "height": "Terminal height", "newSession": "New session", "hide": "Hide (session stays open)",
+    "unreachable": "Could not reach the terminal server.", "sessionClosed": "session closed"
+  },
+  "wizard": {
+    "title": "Task plan", "stepPrompt": "Prompt", "stepItems": "Steps", "stepBranch": "Branch", "stepReview": "Approve",
+    "issueDescription": "Issue description", "promptLabel": "What should the agent do?",
+    "promptPlaceholder": "E.g. Build an accessible Offcanvas component based on Drawer. Use the useModalOverlay hook.",
+    "ccMethod": "Claude Code will plan the steps",
+    "ccExplain": "When you press “Next”, your own Claude Code session opens in plan mode in the terminal below: it reads the code, changes no files and sends the steps here. This window opens again when the steps arrive.",
+    "projectFolder": "Project folder:", "noFolder": "No project folder chosen — Claude will plan without seeing the code.", "pickFolder": "Choose project folder",
+    "apiMethod": "The Claude API will plan the steps", "apiWorking": "Claude is splitting the prompt into steps…",
+    "apiExplain": "When you press “Next”, Claude splits the prompt into steps; you approve them on the next screen.",
+    "needLogin": "Claude plans the steps. First log in to Claude Code in the terminal (company account, SSO).",
+    "ccWorking": "Claude Code is planning the steps in the terminal…", "askCc": "Plan steps with Claude Code", "askApi": "Plan steps with Claude",
+    "claudeWorking": "Claude is working…", "restart": "Start again", "approveN": "Approve ({n})", "saveGraph": "Approve and build the graph",
+    "itemsHint": "Claude planned these steps. Check and approve them; unapproved steps are left out of the plan.",
+    "unapproveAll": "Unapprove all", "approveAll": "Approve all", "generating": "Generating…", "askAgain": "Ask Claude again",
+    "stepPlaceholder": "Step description", "addStep": "Add step", "baseBranch": "Branch to start from", "newBranch": "New branch name",
+    "branchHint": "When run, this task gets its own git worktree and branch from {base}; parallel tasks don't affect each other.",
+    "branchesFromRepo": "Branches are read from the project repo.", "branchesSample": "No project folder chosen, so sample branches are shown.",
+    "approvedSteps": "Approved steps · {n}", "reviewHint": "Once saved, the workflow shows up as a graph and waits for “Run”.",
+    "doneTitle": "Plan approved", "doneText": "The workflow graph is ready and waits for “Run”.",
+    "stepsError": "Could not create the steps.", "planningError": "Could not start planning.", "sessionLost": "Session not found."
+  },
+  "branchValidation": {
+    "required": "A branch name is required.", "tooLong": "The branch name can be at most 100 characters.", "spaces": "The branch name can't contain spaces.",
+    "chars": "The branch name can't contain ~ ^ : ? * [ \\", "sequences": "The branch name can't contain “..”, “@{” or “//”.",
+    "edges": "The branch name can't start with “/”, “.” or “-”, or end with “/” or “.”.", "reserved": "This name can't be used.",
+    "sameAsBase": "The new branch can't be the same as the base branch."
+  },
+  "newIssue": {
+    "title": "Create a new issue", "subtitle": "A local issue, not linked to Jira · {key}", "create": "Create", "summary": "Title *",
+    "summaryRequired": "A title is required.", "summaryPlaceholder": "E.g. Build the Offcanvas component", "type": "Type", "priority": "Priority",
+    "description": "Description", "descriptionPlaceholder": "Context, acceptance criteria, related files…"
+  },
+  "taskDefinition": {
+    "title": "Task definition", "editPlan": "Edit plan", "steps": "Steps · {n}", "approvedAt": "Approved on {date}.",
+    "locked": " The plan can't be edited while the agent runs."
+  },
+  "connections": {
+    "title": "Connections", "subtitle": "Connect your accounts. The status refreshes on its own every few seconds.",
+    "aiTitle": "Choose an AI assistant", "aiSubtitle": "Choose the model that runs the tasks.",
+    "claudeTitle": "Connect Claude", "claudeSubtitle": "Connect with your Anthropic API key.",
+    "jiraTitle": "Connect Jira", "jiraSubtitle": "Issues assigned to you show up in the left panel.",
+    "verifying": "Verifying…", "verifyConnect": "Verify and connect", "failed": "Could not connect.",
+    "ccName": "Claude Code (terminal)", "ccMissing": "Claude Code was not found on this computer", "loggedOut": "Not logged in", "loggedIn": "Logged in",
+    "ccNote": "You log in with your company seat (email / SSO) and use Claude Code in the terminal below. Once you log in, this updates by itself within a few seconds.",
+    "ccInstallPrefix": "To install it, see the", "ccInstallLink": "Claude Code setup page", "ccInstallSuffix": "then press “Refresh”.",
+    "apiName": "Claude API (optional)", "apiConnected": "{provider} connected · {detail}", "apiNotConnected": "Not connected — not needed without a Claude Platform (API) account",
+    "jiraConnected": "Connected · {detail}", "jiraNotConnected": "Not connected — you can work with custom issues",
+    "githubName": "GitHub (gh CLI)", "githubMissing": "gh not installed — needed to open PRs", "githubLoggedOut": "Not logged in — needed to open PRs",
+    "providerConnected": "Connected", "providerAvailable": "Available", "providerSoon": "Coming soon",
+    "apiKey": "Anthropic API key", "apiKeyHintPrefix": "Create a key on the", "apiKeyHintLink": "Claude Console → API Keys",
+    "apiKeyHintSuffix": "page. The key is verified with a model-list request to Anthropic and written only to this project's .env.local as ANTHROPIC_API_KEY; it is not stored in the browser.",
+    "jiraUrl": "Jira site", "jiraUrlPlaceholder": "your-company.atlassian.net", "jiraEmail": "Your Atlassian email", "jiraEmailPlaceholder": "first.last@company.com",
+    "jiraToken": "API token", "jiraHintPrefix": "Create the token on the", "jiraHintLink": "Atlassian account → Security → API tokens",
+    "jiraHintSuffix": "page. The details are verified with a “who am I” request to Jira and written only to this project's .env.local. The app only reads issues assigned to you; when you open a PR it can (optionally) comment on the issue."
+  },
+  "settings": {
+    "title": "Settings", "subtitle": "Changes apply right away and are kept in this browser.",
+    "language": "Dil / Language", "languageDescription": "The interface language. Motif components and server messages use it too.",
+    "folder": "Project folder", "folderDescription": "Full path of the repo Claude Code works in. Planning happens here, and each task gets a worktree from it.",
+    "notSelected": "Not selected", "jiraProject": "Jira project", "jiraProjectDescription": "Issues in this project that are assigned to you and not done (To Do + In Progress) show up in the left panel.",
+    "pickProject": "Choose a project", "projectsError": "Could not load projects.", "connectJiraFirst": "Connect Jira first to choose a project.",
+    "placement": "Prompt creation", "placementDescription": "Where should the “Create prompt” button appear when the selected issue has no plan? Both open the same task plan window.",
+    "placementCenter": "In the center of the screen", "placementCenterHint": "A large “Create prompt” card appears in the center while there is no plan.",
+    "placementSidebar": "At the bottom of the left panel", "placementSidebarHint": "The button sits at the bottom of the left panel; the center only shows information."
+  },
+  "folder": {
+    "title": "Choose the project folder", "subtitle": "Workbench works in this repo: planning, worktrees and the IDE.", "selectName": "Select: {name}",
+    "home": "Home folder", "up": "Parent folder", "empty": "No subfolders.", "truncated": "Showing the first 500 folders.",
+    "pastePath": "Paste a path: ~/repo/project", "go": "Go", "showHidden": "Show hidden folders", "notGit": "This folder is not a git repo.",
+    "hint": "Click a folder to open it; press “Select” when you are in the right repo.", "readError": "Could not read the folder.", "projectReadError": "Could not read the project."
+  },
+  "decision": {
+    "title": "Decision · {id}", "send": "Send decision", "sending": "Sending…", "claudeAsks": "Claude asks", "options": "Options",
+    "custom": "I'll write my own answer", "answer": "Your answer", "answerPlaceholder": "Tell Claude what to do.",
+    "historyTitle": "Decision history", "historyCount": "{n} decisions", "historyAnswer": "Answer",
+    "historyPending": "Waiting for an answer — answer it from “Review decision” in the graph."
+  },
+  "review": {
+    "commitTitle": "Commit", "title": "Change review · {id}", "subtitle": "{key} · {files} files · +{added} −{deleted}",
+    "skipCommit": "Don't commit yet", "commit": "Commit", "committing": "Committing…", "sendToClaude": "Send to Claude",
+    "requestChanges": "Request changes…", "approve": "Approve changes", "summary": "Claude's summary", "noChanges": "No uncommitted changes.",
+    "newFile": "new", "whatToChange": "What should change?", "changesPlaceholder": "E.g. Use Size5 for the loading type from step 1 and update the tests.",
+    "commitMessage": "Commit message", "commitHint": "All changes are committed as one commit (with Prompt-Id: P1 and Steps trailers). Nothing is pushed.",
+    "hint": "You can review the code in the IDE. If you request changes, Claude goes back to earlier steps as needed, fixes them and asks for review again."
+  },
+  "reviewItem": {
+    "subtitle": "{done}/{total} steps · {files} files · +{added} −{deleted}", "openPr": "Open PR", "goToTask": "Go to task", "noChanges": "No changes."
+  },
+  "reviewStatus": {
+    "pending": "Waiting for review", "changes-requested": "Being revised", "approved": "Waiting for commit", "uncommitted": "Not committed",
+    "committed": "Waiting for PR", "pr-opened": "PR opened"
+  },
+  "pr": {
+    "title": "Open a pull request", "existsTitle": "PR #{n} is already open", "saveExisting": "Save this PR", "opening": "Pushing + opening PR…",
+    "openDraft": "Open draft PR", "open": "Open PR", "ghMissing": "GitHub CLI (gh) is not installed.", "ghLoggedOut": "Not logged in to GitHub.",
+    "uncommitted": "{n} uncommitted changes — commit them from the change review first.", "noCommits": "The branch has no commits compared to {base}.",
+    "existing": "This branch already has an open PR:", "titleLabel": "Title", "body": "Description (Markdown)", "draft": "Open as a draft PR",
+    "jiraComment": "Comment the PR link on Jira issue {key}",
+    "hint": "The branch is pushed to origin and the PR is opened with your GitHub account (gh). After installing / logging in, come back to this window and it refreshes by itself.",
+    "draftError": "Could not prepare the PR.", "openError": "Could not open the PR."
+  },
+  "reset": {
+    "title": "Reset {key}", "subtitle": "Goes back to when the graph was created: the plan and steps stay, everything from running it is removed.",
+    "resetting": "Resetting…", "reset": "Reset", "checking": "Checking…",
+    "session": "The Claude session, step states and decision history are removed; the terminal opens a new session.",
+    "worktree": "The worktree is removed — {n} uncommitted file changes are lost.", "noWorktree": "There is no worktree.",
+    "branchKept": "{branch} was pushed; the branch and its {n} commits are kept.", "branchDeleted": "Branch {branch} is deleted — its {n} commits are lost.",
+    "hint": "This can't be undone. You can start the task again with “Run”.", "previewError": "Could not check."
+  },
+  "restart": {
+    "title": "Changes left over from an earlier run", "subtitle": "{n} files uncommitted", "keep": "Keep them and start",
+    "discard": "Revert and start over",
+    "hint": "“Revert” removes all uncommitted changes and new files in this worktree; they can't be recovered. Work you approved and committed earlier is kept. The terminal opens a new session and the previous Claude session ends."
+  },
+  "right": {
+    "reviewTab": "Waiting for review · {n}", "prTab": "PRs opened · {n}", "noReviews": "Nothing waiting for review.",
+    "githubSample": "GitHub not connected — sample PRs. Connect GitHub in Connections.", "pickRepo": "Choose a repo", "mine": "Only mine",
+    "pickRepoHint": "Choose the repo whose open PRs you want to see.", "noPrs": "No open PRs.", "openOnGithub": "Open on GitHub",
+    "draft": "Draft", "approved": "Approved", "changesRequested": "Changes requested", "reviewRequired": "Review required",
+    "minutesAgo": "{n} min ago", "hoursAgo": "{n} h ago", "daysAgo": "{n} days ago", "reposError": "Could not load repos.", "prsError": "Could not load PRs."
+  },
+  "toast": {
+    "prOpened": "PR #{n} opened.", "jiraCommented": "PR link added to {key}.", "jiraCommentFailed": "Could not comment on Jira: {message}",
+    "pickFolderFirst": "Choose the project folder first.", "loginClaudeFirst": "Log in to Claude Code in the terminal first.", "runFailed": "Could not run",
+    "ideFailedAfterWorktree": "The worktree is ready, but the IDE couldn't be opened: {message}", "claudeStartFailed": "Could not start Claude.",
+    "claudeStarting": "Claude Code is starting in the terminal. On the first run, trust the folder and approve the MCP prompts.", "ideFailed": "Could not open the IDE.",
+    "decisionWaiting": "A decision is needed (step {step}). Use “Review decision” in the graph.", "reviewReady": "All steps are done — the changes wait for your review.",
+    "stepsReady": "Steps for {key} are ready and wait for your approval.", "ccDetected": "Claude Code login detected.", "ccLoggedOut": "Claude Code logged out.",
+    "jiraConnected": "Jira connected; loading your issues.", "claudeConnected": "Claude connected.", "claudeDisconnected": "Claude disconnected.",
+    "issueCreated": "{key} created.", "planningStarted": "Claude Code is planning the steps in the terminal. The plan window opens when they are ready.",
+    "decisionFailed": "Could not send the decision.", "decisionSent": "Decision sent to Claude.", "approveFailed": "Could not approve.", "sendFailed": "Could not send.",
+    "changesSent": "Request sent to Claude; it will revise and ask for review again.", "commitFailed": "Could not commit.", "committed": "Committed.",
+    "leftUncommitted": "The changes were left uncommitted.", "worktreeCleaned": "Worktree cleaned.", "discardFailed": "Could not revert the changes.",
+    "resetFailed": "Could not reset.", "resetKeptBranch": "{key} reset. The branch was kept because it was pushed.",
+    "resetDone": "{key} reset; the graph waits to be run.", "projectFolder": "Project folder: {path}", "jiraIssuesError": "Could not load Jira issues.",
+    "worktreeReady": "{state}; opening {ide}.", "worktreeCreated": "Worktree created", "worktreeExisted": "Worktree already existed"
+  },
+  "errors": {
+    "localOnly": "Only available from this app, over localhost.", "promptEmpty": "The prompt can't be empty.", "promptTooLong": "The prompt is too long.",
+    "projectFolderNotFound": "Project folder not found: {path}", "projectNotFound": "Project folder not found.", "terminalLocalOnly": "The terminal can only be opened from this app, over localhost.",
+    "terminalStart": "Could not start the terminal server: {message}", "planningSessionNotFound": "Planning session not found or expired.",
+    "folderNotFound": "Folder not found.", "folderNotFoundPath": "Folder not found: {path}", "folderUnreadable": "Could not read the folder (maybe no permission): {path}",
+    "worktreeNotFound": "Worktree not found.", "notAppWorktree": "This folder is not a worktree created by the app.", "pickFolderFirst": "Choose the project folder first.",
+    "planBranchMissing": "The plan has no branch information.", "worktreeOpenFailed": "Could not create the worktree: {message}", "missingInfo": "Missing information.",
+    "apiKeyRequired": "An API key is required.", "apiKeyInvalid": "Invalid key. Anthropic rejected it.", "apiKeyNoModels": "This key has no access to the Models API.",
+    "rateLimited": "Rate limited, try again in a moment.", "anthropicUnreachable": "Could not reach the Anthropic API. Check your internet connection.",
+    "anthropicError": "Anthropic API error ({status}).", "jiraUrlInvalid": "Enter a valid Jira site (e.g. your-company.atlassian.net).",
+    "jiraCredentialsRequired": "Email and API token are required.", "jiraSiteNotFound": "No Jira site found at {url}.", "jiraNotConnected": "Jira is not connected.",
+    "jiraProjectInvalid": "Invalid project key.", "jiraHttps": "The Jira site must use https.", "jiraUnreachable": "Could not reach Jira. Check the site and your connection.",
+    "jiraRejected": "Jira rejected the email / API token.", "jiraForbidden": "This account is not allowed to do this.", "jiraError": "Jira error ({status}){detail}",
+    "githubNotConnected": "GitHub is not connected.", "reposFailed": "Could not load repos: {message}", "repoInvalid": "Invalid repo name.", "prsFailed": "Could not load PRs: {message}",
+    "taskWorktreeNotFound": "The task's worktree was not found.", "ghMissing": "GitHub CLI (gh) is not installed.", "ghLoggedOut": "Not logged in to GitHub (gh auth login).",
+    "uncommittedFirst": "There are uncommitted changes; commit them first.", "noCommitsVsBase": "The branch has no commits compared to {base}.", "prTitleEmpty": "The PR title can't be empty.",
+    "pushFailed": "Push failed: {message}", "prFailed": "Could not open the PR: {message}", "prReadFailed": "The PR was opened but its details couldn't be read.",
+    "worktreeMissingRunFirst": "Worktree not found. Run the task first.", "planNoSteps": "The plan has no steps.",
+    "executionNotFoundRestarted": "Run session not found (the app may have been restarted).", "executionNotFound": "Run session not found.",
+    "approveFirst": "Approve the changes first.", "alreadyCommitted": "Already committed.", "commitMessageEmpty": "The commit message can't be empty.",
+    "commitFailed": "Could not commit: {message}", "decisionFailed": "Could not save the decision.", "noPendingReview": "No review is waiting.",
+    "describeChanges": "Describe what should change.", "claudeNotConnected": "Claude is not connected.", "claudeKeyRevoked": "The Claude key is invalid or revoked. Reconnect.",
+    "claudeRefused": "Claude declined to plan this request. Change the prompt and try again.", "claudeBadSteps": "Claude didn't return a valid step list. Try again.",
+    "claudeNoSteps": "Claude couldn't find any steps. Make the prompt a bit clearer.", "ideNotFound": "IntelliJ IDEA not found. Install it, or enable the 'idea' command-line launcher.",
+    "branchInvalid": "Invalid branch name: {name}", "baseBranchMissing": "Base branch not found: {base}. The repo has no such branch (a git fetch may help).",
+    "nothingToCommit": "Nothing to commit.", "onlyAppWorktrees": "Only worktrees created by the app can be reset."
+  },
+  "prBody": { "summary": "Summary", "steps": "Steps", "decisions": "Decisions", "footer": "Jira: {key} · Prepared with Agent Workbench (Claude Code).", "jiraComment": "Pull request opened:" }
+}

@@ -4,6 +4,8 @@ import { FormError } from "../../shared/Field";
 import StatusDot from "../../shared/StatusDot";
 import { providerName } from "./providers";
 import styles from "./Connections.module.css";
+import { useT } from "../../providers/I18nProvider";
+import type { TFunction } from "../../../lib/i18n";
 
 interface RowProps {
   icon: string;
@@ -41,14 +43,15 @@ interface Props {
   onDisconnectJira: () => void;
 }
 
-function claudeCodeStatus({ installed, loggedIn, email, orgName, plan }: Connections["claudeCode"]) {
-  if (!installed) return "Claude Code bu bilgisayarda bulunamadı";
-  if (!loggedIn) return "Giriş yapılmamış";
-  return ["Giriş yapılmış", email, orgName, plan && `plan: ${plan}`].filter(Boolean).join(" · ");
+function claudeCodeStatus({ installed, loggedIn, email, orgName, plan }: Connections["claudeCode"], t: TFunction) {
+  if (!installed) return t("connections.ccMissing");
+  if (!loggedIn) return t("connections.loggedOut");
+  return [t("connections.loggedIn"), email, orgName, plan && `plan: ${plan}`].filter(Boolean).join(" · ");
 }
 
 /** Overview of every connection. */
 export default function ConnectionList(props: Props) {
+  const t = useT();
   const { connections, busy, error, onChooseAi, onDisconnectAi, onRunInTerminal, onRefresh, onConnectJira, onDisconnectJira } = props;
   const { ai, jira, github, claudeCode } = connections;
   return (
@@ -56,31 +59,28 @@ export default function ConnectionList(props: Props) {
       <ConnectionRow
         icon="CC"
         iconClass={styles.iconClaude}
-        name="Claude Code (terminal)"
+        name={t("connections.ccName")}
         ok={claudeCode.loggedIn}
-        status={claudeCodeStatus(claudeCode)}
+        status={claudeCodeStatus(claudeCode, t)}
       >
         {!claudeCode.installed ? (
-          <Button size="sm" shape="outline" variant="secondary" label="Yenile" onClick={onRefresh} />
+          <Button size="sm" shape="outline" variant="secondary" label={t("common.refresh")} onClick={onRefresh} />
         ) : claudeCode.loggedIn ? (
-          <Button size="sm" shape="outline" variant="secondary" label="Yenile" onClick={onRefresh} />
+          <Button size="sm" shape="outline" variant="secondary" label={t("common.refresh")} onClick={onRefresh} />
         ) : (
-          <Button size="sm" icon="terminal" label="Terminalde giriş yap" onClick={() => onRunInTerminal("claude auth login --sso")} />
+          <Button size="sm" icon="terminal" label={t("common.loginInTerminal")} onClick={() => onRunInTerminal("claude auth login --sso")} />
         )}
       </ConnectionRow>
       <p className={styles.rowNote}>
         {claudeCode.installed ? (
-          <>
-            Şirket koltuğunla (e-posta / SSO) giriş yaparsın; Claude Code&apos;u alttaki terminalde kullanırsın. Giriş
-            yaptığında burası birkaç saniye içinde kendiliğinden güncellenir.
-          </>
+          t("connections.ccNote")
         ) : (
           <>
-            Kurulum için{" "}
+            {t("connections.ccInstallPrefix")}{" "}
             <a href="https://docs.claude.com/en/docs/claude-code/setup" target="_blank" rel="noreferrer">
-              Claude Code kurulum sayfasına
+              {t("connections.ccInstallLink")}
             </a>{" "}
-            bak, sonra “Yenile”ye bas.
+            {t("connections.ccInstallSuffix")}
           </>
         )}
       </p>
@@ -88,21 +88,21 @@ export default function ConnectionList(props: Props) {
       <ConnectionRow
         icon="API"
         iconClass={styles.iconAi}
-        name="Claude API (opsiyonel)"
+        name={t("connections.apiName")}
         ok={ai.connected}
         status={
           ai.connected
-            ? `${providerName(ai.provider)} bağlı · ${ai.detail ?? ""}`
-            : "Bağlı değil — Claude Platform (API) hesabınız yoksa gerekmez"
+            ? t("connections.apiConnected", { provider: providerName(ai.provider), detail: ai.detail ?? "" })
+            : t("connections.apiNotConnected")
         }
       >
         {ai.connected ? (
           <div className="row gap-sm">
-            <Button size="sm" shape="outline" variant="secondary" label="Değiştir" onClick={onChooseAi} />
-            <Button size="sm" shape="outline" variant="danger" label="Bağlantıyı kes" disabled={busy} onClick={onDisconnectAi} />
+            <Button size="sm" shape="outline" variant="secondary" label={t("common.change")} onClick={onChooseAi} />
+            <Button size="sm" shape="outline" variant="danger" label={t("common.disconnect")} disabled={busy} onClick={onDisconnectAi} />
           </div>
         ) : (
-          <Button size="sm" shape="outline" variant="secondary" label="Bağla" onClick={onChooseAi} />
+          <Button size="sm" shape="outline" variant="secondary" label={t("common.connect")} onClick={onChooseAi} />
         )}
       </ConnectionRow>
 
@@ -111,40 +111,40 @@ export default function ConnectionList(props: Props) {
         iconClass={styles.iconJira}
         name="Jira"
         ok={jira.connected}
-        status={jira.connected ? `Bağlı · ${jira.detail ?? ""}` : "Bağlı değil — özel işlerle çalışabilirsin"}
+        status={jira.connected ? t("connections.jiraConnected", { detail: jira.detail ?? "" }) : t("connections.jiraNotConnected")}
       >
         {jira.connected ? (
           <div className="row gap-sm">
-            <Button size="sm" shape="outline" variant="secondary" label="Değiştir" onClick={onConnectJira} />
-            <Button size="sm" shape="outline" variant="danger" label="Bağlantıyı kes" disabled={busy} onClick={onDisconnectJira} />
+            <Button size="sm" shape="outline" variant="secondary" label={t("common.change")} onClick={onConnectJira} />
+            <Button size="sm" shape="outline" variant="danger" label={t("common.disconnect")} disabled={busy} onClick={onDisconnectJira} />
           </div>
         ) : (
-          <Button size="sm" label="Bağla" onClick={onConnectJira} />
+          <Button size="sm" label={t("common.connect")} onClick={onConnectJira} />
         )}
       </ConnectionRow>
 
       <ConnectionRow
         icon="GH"
         iconClass={styles.iconGithub}
-        name="GitHub (gh CLI)"
+        name={t("connections.githubName")}
         ok={github.connected}
         status={
           github.connected
-            ? `Bağlı · ${github.detail ?? ""}`
+            ? t("connections.jiraConnected", { detail: github.detail ?? "" })
             : github.installed === false
-              ? "gh yüklü değil — PR açmak için gerekli"
-              : "Giriş yapılmamış — PR açmak için gerekli"
+              ? t("connections.githubMissing")
+              : t("connections.githubLoggedOut")
         }
       >
         {github.connected ? (
-          <Button size="sm" shape="outline" variant="secondary" label="Yenile" onClick={onRefresh} />
+          <Button size="sm" shape="outline" variant="secondary" label={t("common.refresh")} onClick={onRefresh} />
         ) : github.installed === false ? (
-          <Button size="sm" icon="terminal" label="Terminalde kur" onClick={() => onRunInTerminal("brew install gh")} />
+          <Button size="sm" icon="terminal" label={t("common.installInTerminal")} onClick={() => onRunInTerminal("brew install gh")} />
         ) : (
           <Button
             size="sm"
             icon="terminal"
-            label="Terminalde giriş yap"
+            label={t("common.loginInTerminal")}
             onClick={() => onRunInTerminal("gh auth login --hostname github.com --web --git-protocol ssh")}
           />
         )}

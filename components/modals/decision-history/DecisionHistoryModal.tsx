@@ -3,6 +3,7 @@
 import { Button, Modal } from "@motif-ui/react";
 import type { DecisionRecord } from "../../../lib/types";
 import styles from "./DecisionHistory.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   open: boolean;
@@ -12,14 +13,15 @@ interface Props {
 
 /** Every decision of the task with its question, answer, step and prompt. */
 export default function DecisionHistoryModal({ open, decisions, onClose }: Props) {
+  const t = useT();
   return (
     <Modal
       open={open}
-      title="Karar geçmişi"
-      subtitle={`${decisions.length} karar`}
+      title={t("decision.historyTitle")}
+      subtitle={t("decision.historyCount", { n: decisions.length })}
       size="lg"
       onClose={onClose}
-      buttons={[<Button key="close" label="Kapat" onClick={onClose} />]}
+      buttons={[<Button key="close" label={t("common.close")} onClick={onClose} />]}
     >
       <ol className={styles.list}>
         {decisions.map((d) => (
@@ -29,7 +31,7 @@ export default function DecisionHistoryModal({ open, decisions, onClose }: Props
                 {d.id} {d.status === "answered" ? "✓" : "…"}
               </span>
               <span className="muted small">
-                Adım {d.step}
+                {t("common.step", { n: d.step })}
                 {d.promptId ? ` · ${d.promptId}` : ""}
               </span>
             </div>
@@ -37,12 +39,12 @@ export default function DecisionHistoryModal({ open, decisions, onClose }: Props
             {d.status === "answered" ? (
               d.answer && (
                 <p className={styles.answer}>
-                  <span className="eyebrow">Cevap</span>
+                  <span className="eyebrow">{t("decision.historyAnswer")}</span>
                   {d.answer}
                 </p>
               )
             ) : (
-              <p className={`warn small`}>Cevap bekleniyor — graph&apos;taki “Kararı incele”den cevaplayabilirsin.</p>
+              <p className={`warn small`}>{t("decision.historyPending")}</p>
             )}
           </li>
         ))}

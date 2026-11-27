@@ -18,7 +18,7 @@ export function taskFromPlan(issue: Issue, plan: TaskPlan): Task {
       index: i + 1,
       title,
       status: "waiting",
-      chain: [{ kind: "planned", label: "bekliyor" }],
+      chain: [{ kind: "planned" }],
     })),
   };
 }
@@ -43,9 +43,9 @@ export function taskFromExecution(issue: Issue, plan: TaskPlan, exec: ExecutionS
     const decision = exec.decisions.find((d) => d.step === st.index && d.answer === undefined);
     const chain: Step["chain"] = [];
     exec.commits.filter((c) => c.step === st.index).forEach((c) => chain.push({ kind: "commit", sha: c.sha, label: c.subject }));
-    if (st.status === "running" && !decision) chain.push({ kind: "running", label: st.note ? `Çalışıyor… ${st.note}` : "Çalışıyor…" });
+    if (st.status === "running" && !decision) chain.push({ kind: "running", note: st.note });
     if (st.status === "done" && st.note) chain.push({ kind: "planned", label: st.note });
-    if (st.status === "waiting") chain.push({ kind: "planned", label: "bekliyor" });
+    if (st.status === "waiting") chain.push({ kind: "planned" });
     return {
       index: st.index,
       title: st.title,

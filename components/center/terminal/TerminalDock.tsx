@@ -6,13 +6,15 @@ import { usePersistentState } from "../../../hooks/usePersistentState";
 import { onTerminalRun } from "../../../lib/terminalBus";
 import TerminalView, { type TerminalStatus } from "./TerminalView";
 import styles from "./Terminal.module.css";
+import { useT } from "../../providers/I18nProvider";
+import type { TKey } from "../../../lib/i18n";
 
 const MIN_HEIGHT = 120;
-const STATUS_LABEL: Record<TerminalStatus, string> = {
-  connecting: "Bağlanıyor…",
-  connected: "Bağlı",
-  exited: "Oturum kapandı",
-  error: "Hata",
+const STATUS_LABEL: Record<TerminalStatus, TKey> = {
+  connecting: "terminal.connecting",
+  connected: "terminal.connected",
+  exited: "terminal.exited",
+  error: "terminal.error",
 };
 
 /**
@@ -20,6 +22,7 @@ const STATUS_LABEL: Record<TerminalStatus, string> = {
  * a stripe with a Terminal button, and a resizable panel above it.
  */
 export default function TerminalDock() {
+  const t = useT();
   const [open, setOpen] = usePersistentState("aw.terminal.open", false);
   const [height, setHeight] = usePersistentState("aw.terminal.height", 280);
   // The session starts on first open and is then kept alive while the panel is hidden.
@@ -89,17 +92,17 @@ export default function TerminalDock() {
     <>
       {session > 0 && (
         <div ref={panelRef} className={styles.panel} style={{ height }} hidden={!open}>
-          <div className={styles.resizer} onPointerDown={startResize} role="separator" aria-orientation="horizontal" aria-label="Terminal yüksekliği" />
+          <div className={styles.resizer} onPointerDown={startResize} role="separator" aria-orientation="horizontal" aria-label={t("terminal.height")} />
           <div className={styles.panelHead}>
-            <span className={styles.panelTitle}>Terminal</span>
+            <span className={styles.panelTitle}>{t("terminal.title")}</span>
             <span className={`${styles.status} ${styles[status.value]}`} title={status.detail}>
-              {STATUS_LABEL[status.value]}
+              {t(STATUS_LABEL[status.value])}
             </span>
             <div className="spacer" />
-            <span title="Yeni oturum">
+            <span title={t("terminal.newSession")}>
               <IconButton name="refresh" size="sm" variant="secondary" onClick={restart} />
             </span>
-            <span title="Gizle (oturum açık kalır)">
+            <span title={t("terminal.hide")}>
               <IconButton name="keyboard_arrow_down" size="sm" variant="secondary" onClick={() => setOpen(false)} />
             </span>
           </div>
@@ -108,7 +111,7 @@ export default function TerminalDock() {
       )}
       <div className={styles.stripe}>
         <span className={open ? styles.stripeActive : undefined}>
-          <Button size="xs" shape="textonly" variant="secondary" icon="terminal" label="Terminal" onClick={toggle} />
+          <Button size="xs" shape="textonly" variant="secondary" icon="terminal" label={t("terminal.title")} onClick={toggle} />
         </span>
       </div>
     </>

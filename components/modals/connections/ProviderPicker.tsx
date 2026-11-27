@@ -1,9 +1,11 @@
 import type { AiConnection } from "./ConnectionsModal";
 import { AI_PROVIDERS } from "./providers";
 import styles from "./Connections.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 /** ChatGPT / Gemini / Claude cards; only enabled providers can be picked. */
 export default function ProviderPicker({ current, onPick }: { current: AiConnection; onPick: () => void }) {
+  const t = useT();
   return (
     <div className={styles.providers}>
       {AI_PROVIDERS.map((p) => {
@@ -19,7 +21,7 @@ export default function ProviderPicker({ current, onPick }: { current: AiConnect
             <span className={styles.providerName}>{p.name}</span>
             <span className="muted tiny">{p.vendor}</span>
             <span className={`${styles.badge} ${p.enabled ? styles.badgeOn : ""}`}>
-              {isCurrent ? "Bağlı" : p.enabled ? "Kullanılabilir" : "Yakında"}
+              {isCurrent ? t("connections.providerConnected") : p.enabled ? t("connections.providerAvailable") : t("connections.providerSoon")}
             </span>
           </button>
         );

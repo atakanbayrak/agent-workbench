@@ -71,7 +71,7 @@ export const activeTask: Task = {
       chain: [
         { kind: "prompt", promptId: "P3", label: "top/bottom da olsun" },
         { kind: "commit", sha: "f02c11", label: "start/end" },
-        { kind: "running", label: "Çalışıyor… Offcanvas.module.css" },
+        { kind: "running", note: "Offcanvas.module.css" },
       ],
     },
     {

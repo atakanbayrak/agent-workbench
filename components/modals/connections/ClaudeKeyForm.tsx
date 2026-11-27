@@ -1,6 +1,7 @@
 import { InputPassword } from "@motif-ui/react";
 import { textValue } from "../../../lib/motif";
 import { Field, FieldHint } from "../../shared/Field";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   apiKey: string;
@@ -10,9 +11,10 @@ interface Props {
 
 /** Anthropic API key input. Validation and storage happen server-side. */
 export default function ClaudeKeyForm({ apiKey, onApiKeyChange, error }: Props) {
+  const t = useT();
   return (
     <div className="stack-lg">
-      <Field label="Anthropic API anahtarı" error={error}>
+      <Field label={t("connections.apiKey")} error={error}>
         <InputPassword
           size="sm"
           value={apiKey}
@@ -23,12 +25,11 @@ export default function ClaudeKeyForm({ apiKey, onApiKeyChange, error }: Props) 
         />
       </Field>
       <FieldHint>
-        Anahtarı{" "}
+        {t("connections.apiKeyHintPrefix")}{" "}
         <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">
-          Claude Console → API Keys
+          {t("connections.apiKeyHintLink")}
         </a>{" "}
-        sayfasından oluşturabilirsin. Anahtar Anthropic&apos;e bir model listesi isteğiyle doğrulanır ve yalnızca bu
-        projedeki <code>.env.local</code> dosyasına <code>ANTHROPIC_API_KEY</code> olarak yazılır; tarayıcıda saklanmaz.
+        {t("connections.apiKeyHintSuffix")}
       </FieldHint>
     </div>
   );

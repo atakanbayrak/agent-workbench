@@ -4,13 +4,15 @@ import { Button, ProgressBar, Tab } from "@motif-ui/react";
 import type { TaskProgress } from "../../lib/tasks";
 import type { Task } from "../../lib/types";
 import styles from "./CenterPanel.module.css";
+import { useT } from "../providers/I18nProvider";
+import type { TKey } from "../../lib/i18n";
 
 export type CenterTab = "graph" | "timeline" | "context";
 
-const TABS: { id: CenterTab; title: string }[] = [
-  { id: "graph", title: "Graph" },
-  { id: "timeline", title: "Zaman çizelgesi" },
-  { id: "context", title: "Context" },
+const TABS: { id: CenterTab; title: TKey }[] = [
+  { id: "graph", title: "center.tabGraph" },
+  { id: "timeline", title: "center.tabTimeline" },
+  { id: "context", title: "center.tabContext" },
 ];
 
 /** Execute controls: none → (worktree + IDE) prepared → (Claude Code started) running → finished. */
@@ -36,6 +38,7 @@ interface Props {
 /** Task title, counters, progress, view tabs, task definition and Execute / Stop. */
 export default function CenterHeader(props: Props) {
   const { task, progress, hasPlan, exec, onTabChange, onShowDefinition } = props;
+  const t = useT();
   return (
     <div className={styles.header}>
       <div className="stack-xs">
@@ -44,38 +47,38 @@ export default function CenterHeader(props: Props) {
         </div>
         <div className="row gap muted small">
           <span>
-            {task.promptCount} prompt · {task.commitCount} commit · {task.decisions.length} karar
+            {t("center.counts", { prompts: task.promptCount, commits: task.commitCount, decisions: task.decisions.length })}
           </span>
           <div className={styles.progress}>
             <ProgressBar progress={progress.percent} size="xs" />
           </div>
           <span>
-            {progress.done}/{progress.total} adım tamam
+            {t("center.progress", { done: progress.done, total: progress.total })}
           </span>
         </div>
       </div>
       <div className="spacer" />
-      <Tab type="solid" tabs={TABS} defaultTabId="graph" onTabChange={(id) => onTabChange(id as CenterTab)} />
+      <Tab type="solid" tabs={TABS.map((x) => ({ id: x.id, title: t(x.title) }))} defaultTabId="graph" onTabChange={(id) => onTabChange(id as CenterTab)} />
       <div className="row gap-sm">
         {hasPlan && (
-          <Button size="sm" shape="outline" variant="secondary" icon="description" label="Görev tanımı" onClick={onShowDefinition} />
+          <Button size="sm" shape="outline" variant="secondary" icon="description" label={t("center.taskDefinition")} onClick={onShowDefinition} />
         )}
         {exec.state !== "none" && (
           <>
-            <Button size="sm" shape="outline" variant="danger" icon="restart_alt" label="Sıfırla" onClick={exec.onReset} />
-            <Button size="sm" shape="outline" variant="secondary" icon="open_in_new" label="IDE'de aç" onClick={exec.onOpenIde} />
+            <Button size="sm" shape="outline" variant="danger" icon="restart_alt" label={t("center.reset")} onClick={exec.onReset} />
+            <Button size="sm" shape="outline" variant="secondary" icon="open_in_new" label={t("common.openInIde")} onClick={exec.onOpenIde} />
           </>
         )}
         {exec.state === "none" && progress.started ? (
-          <Button size="sm" shape="outline" variant="danger" label="Durdur" />
+          <Button size="sm" shape="outline" variant="danger" label={t("center.stop")} />
         ) : exec.state === "none" ? (
-          <Button size="sm" icon="play_arrow" label={exec.busy ? "Hazırlanıyor…" : "Çalıştır"} disabled={exec.busy} onClick={exec.onRun} />
+          <Button size="sm" icon="play_arrow" label={exec.busy ? t("center.preparing") : t("center.run")} disabled={exec.busy} onClick={exec.onRun} />
         ) : exec.state === "prepared" ? (
-          <Button size="sm" icon="play_arrow" label={exec.busy ? "Başlatılıyor…" : "Claude'u başlat"} disabled={exec.busy} onClick={exec.onStartClaude} />
+          <Button size="sm" icon="play_arrow" label={exec.busy ? t("center.starting") : t("center.startClaude")} disabled={exec.busy} onClick={exec.onStartClaude} />
         ) : exec.state === "running" ? (
-          <Button size="sm" icon="terminal" label="Terminali göster" onClick={exec.onShowTerminal} />
+          <Button size="sm" icon="terminal" label={t("center.showTerminal")} onClick={exec.onShowTerminal} />
         ) : (
-          <Button size="sm" variant="success" icon="check" label="Tamamlandı" disabled />
+          <Button size="sm" variant="success" icon="check" label={t("center.done")} disabled />
         )}
       </div>
     </div>

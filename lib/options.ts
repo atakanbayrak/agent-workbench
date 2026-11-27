@@ -1,4 +1,5 @@
 // Option lists and label/variant maps shared by several components.
+import type { TKey } from "./i18n";
 import type { IssueType, Priority, SourceFilter } from "./types";
 
 export interface Option<T extends string> {
@@ -6,10 +7,11 @@ export interface Option<T extends string> {
   value: T;
 }
 
-export const SOURCE_OPTIONS: Option<SourceFilter>[] = [
-  { label: "Hepsi", value: "all" },
-  { label: "Jira işleri", value: "jira" },
-  { label: "Özel işler", value: "custom" },
+/** `label` is a translation key. */
+export const SOURCE_OPTIONS: { label: TKey; value: SourceFilter }[] = [
+  { label: "source.all", value: "all" },
+  { label: "source.jira", value: "jira" },
+  { label: "source.custom", value: "custom" },
 ];
 
 export const ISSUE_TYPE_OPTIONS: Option<IssueType>[] = [

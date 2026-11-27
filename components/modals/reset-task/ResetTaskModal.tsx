@@ -5,6 +5,7 @@ import { Button, Modal } from "@motif-ui/react";
 import type { BranchInfo } from "../../../lib/types";
 import { FieldHint } from "../../shared/Field";
 import styles from "./ResetTask.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 interface Preview {
   worktreeExists: boolean;
@@ -25,6 +26,7 @@ interface Props {
 
 /** Confirms resetting a task to "plan approved, not run yet", showing what will be lost. */
 export default function ResetTaskModal({ open, issueKey, branch, loadPreview, onClose, onReset }: Props) {
+  const t = useT();
   const [preview, setPreview] = useState<Preview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -37,15 +39,15 @@ export default function ResetTaskModal({ open, issueKey, branch, loadPreview, on
   return (
     <Modal
       open={open}
-      title={`${issueKey} işini sıfırla`}
-      subtitle="Graph'ın oluştuğu ana döner: plan ve adımlar kalır, çalıştırmadan doğan her şey silinir."
+      title={t("reset.title", { key: issueKey })}
+      subtitle={t("reset.subtitle")}
       size="md"
       onClose={onClose}
       buttons={[
-        <Button key="cancel" label="Vazgeç" shape="outline" variant="secondary" onClick={onClose} />,
+        <Button key="cancel" label={t("common.cancel")} shape="outline" variant="secondary" onClick={onClose} />,
         <Button
           key="reset"
-          label={busy ? "Sıfırlanıyor…" : "Sıfırla"}
+          label={busy ? t("reset.resetting") : t("reset.reset")}
           variant="danger"
           disabled={busy || !preview}
           onClick={async () => {
@@ -58,30 +60,24 @@ export default function ResetTaskModal({ open, issueKey, branch, loadPreview, on
     >
       <div className="stack">
         {error && <p className={styles.error}>{error}</p>}
-        {!preview && !error && <p className="muted small">Kontrol ediliyor…</p>}
+        {!preview && !error && <p className="muted small">{t("reset.checking")}</p>}
         {preview && (
           <ul className={styles.list}>
-            <li>Claude oturumu, adım durumları ve karar geçmişi silinir; terminal yeni bir oturumla açılır.</li>
+            <li>{t("reset.session")}</li>
             {preview.worktreeExists ? (
-              <li>
-                Worktree silinir — <strong>{preview.uncommitted}</strong> commit&apos;lenmemiş dosya değişikliği gider.
-              </li>
+              <li>{t("reset.worktree", { n: preview.uncommitted })}</li>
             ) : (
-              <li className="muted">Worktree zaten yok.</li>
+              <li className="muted">{t("reset.noWorktree")}</li>
             )}
             {preview.branchExists &&
               (preview.branchOnRemote ? (
-                <li className="warn">
-                  <code>{branch.name}</code> uzak sunucuya push edilmiş; branch ve {preview.commits} commit&apos;i korunur.
-                </li>
+                <li className="warn">{t("reset.branchKept", { branch: branch.name, n: preview.commits })}</li>
               ) : (
-                <li>
-                  <code>{branch.name}</code> branch&apos;i silinir — üzerindeki <strong>{preview.commits}</strong> commit gider.
-                </li>
+                <li>{t("reset.branchDeleted", { branch: branch.name, n: preview.commits })}</li>
               ))}
           </ul>
         )}
-        <FieldHint>Bu işlem geri alınamaz. Sonra “Çalıştır” ile işi baştan başlatabilirsin.</FieldHint>
+        <FieldHint>{t("reset.hint")}</FieldHint>
       </div>
     </Modal>
   );

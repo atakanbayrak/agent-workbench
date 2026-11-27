@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
     "app:dev": "node electron/dev.cjs",
-    "app:start": "next build && electron ."
+    "app:start": "next build && electron .",
+    "check:locales": "node scripts/check-locales.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

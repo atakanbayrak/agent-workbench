@@ -12,6 +12,7 @@ import PromptStep, { type PlanMethod } from "./PromptStep";
 import StepsEditor from "./StepsEditor";
 import { useDraftSteps } from "./useDraftSteps";
 import styles from "./PromptWizard.module.css";
+import { useT } from "../../providers/I18nProvider";
 
 interface Props {
   open: boolean;
@@ -37,6 +38,7 @@ const STEP = { prompt: 0, items: 1, branch: 2, review: 3, done: 4 } as const; //
 
 /** Prompt → steps (by Claude) → branch → approve. Render with a fresh `key` per opening (useModal). */
 export default function PromptWizardModal(props: Props) {
+  const t = useT();
   const { open, issue, existing, draft, onDraftChange, method, onClose } = props;
 
   // Steps that just arrived from Claude Code: open directly on the step list.
@@ -81,7 +83,7 @@ export default function PromptWizardModal(props: Props) {
   const toBranch = () => stepper.goToStep(STEP.branch);
   const toReview = () => {
     const error = validateBranchName(branch.name, branch.base);
-    if (error) return setBranchError(error);
+    if (error) return setBranchError(t(error));
     stepper.goToStep(STEP.review);
   };
 
@@ -99,20 +101,20 @@ export default function PromptWizardModal(props: Props) {
 
   const waiting = draft.planning?.status === "waiting";
   const back = (to: number) => (
-    <Button key="back" label="Geri" shape="outline" variant="secondary" onClick={() => stepper.goToStep(to)} />
+    <Button key="back" label={t("common.back")} shape="outline" variant="secondary" onClick={() => stepper.goToStep(to)} />
   );
-  const askLabel = method === "claude-code" ? "Claude Code ile adımları çıkar" : "Claude ile adımları çıkar";
+  const askLabel = method === "claude-code" ? t("wizard.askCc") : t("wizard.askApi");
 
   const footer =
     active === STEP.prompt
       ? [
-          <Button key="cancel" label="Vazgeç" shape="textonly" variant="secondary" onClick={onClose} />,
+          <Button key="cancel" label={t("common.cancel")} shape="textonly" variant="secondary" onClick={onClose} />,
           steps.isFresh(prompt) ? (
-            <Button key="next" label="İleri" onClick={() => stepper.goToStep(STEP.items)} />
+            <Button key="next" label={t("common.next")} onClick={() => stepper.goToStep(STEP.items)} />
           ) : (
             <Button
               key="next"
-              label={steps.generating ? "Claude çalışıyor…" : waiting ? "Yeniden başlat" : askLabel}
+              label={steps.generating ? t("wizard.claudeWorking") : waiting ? t("wizard.restart") : askLabel}
               disabled={!prompt.trim() || steps.generating || method === "none"}
               onClick={askClaude}
             />
@@ -121,22 +123,22 @@ export default function PromptWizardModal(props: Props) {
       : active === STEP.items
         ? [
             back(STEP.prompt),
-            <Button key="next" label={`Onayla (${steps.approved.length})`} disabled={steps.approved.length === 0} onClick={toBranch} />,
+            <Button key="next" label={t("wizard.approveN", { n: steps.approved.length })} disabled={steps.approved.length === 0} onClick={toBranch} />,
           ]
         : active === STEP.branch
-          ? [back(STEP.items), <Button key="next" label="İleri" onClick={toReview} />]
+          ? [back(STEP.items), <Button key="next" label={t("common.next")} onClick={toReview} />]
           : active === STEP.review
-            ? [back(STEP.branch), <Button key="save" label="Onayla ve graph'ı oluştur" variant="success" onClick={save} />]
+            ? [back(STEP.branch), <Button key="save" label={t("wizard.saveGraph")} variant="success" onClick={save} />]
             : [];
 
   return (
-    <Modal open={open} title="Görev planı" subtitle={`${issue.key} · ${issue.summary}`} size="lg" onClose={onClose} buttons={footer}>
+    <Modal open={open} title={t("wizard.title")} subtitle={`${issue.key} · ${issue.summary}`} size="lg" onClose={onClose} buttons={footer}>
       <div className={styles.wizard}>
         <Stepper state={stepper} hideNavigation stepType="number" variant="primary">
-          <Stepper.Item title="Prompt" />
-          <Stepper.Item title="Adımlar" />
-          <Stepper.Item title="Branch" />
-          <Stepper.Item title="Onay" />
+          <Stepper.Item title={t("wizard.stepPrompt")} />
+          <Stepper.Item title={t("wizard.stepItems")} />
+          <Stepper.Item title={t("wizard.stepBranch")} />
+          <Stepper.Item title={t("wizard.stepReview")} />
         </Stepper>
         <div className={styles.body}>
           {active === STEP.prompt && (
@@ -181,8 +183,8 @@ export default function PromptWizardModal(props: Props) {
           {active >= STEP.done && (
             <div className={styles.done}>
               <span className={styles.doneIcon}>✓</span>
-              <strong>Plan onaylandı</strong>
-              <span className="muted small">İş akışı graph&apos;ı oluşturuldu; “Çalıştır”ı bekliyor.</span>
+              <strong>{t("wizard.doneTitle")}</strong>
+              <span className="muted small">{t("wizard.doneText")}</span>
             </div>
           )}
         </div>

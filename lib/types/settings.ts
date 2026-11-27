@@ -2,7 +2,11 @@
 export type PromptButtonPlacement = "sidebar" | "center";
 
 /** User preferences, edited in the Settings modal. Persisted per browser. */
+import type { Locale } from "../i18n";
+
 export interface AppSettings {
+  /** UI language (also Motif's locale and the server messages). */
+  language: Locale;
   promptButtonPlacement: PromptButtonPlacement;
   /** Absolute path of the project repo Claude Code works in (planning now, worktrees later). Empty = not set. */
   repoPath: string;

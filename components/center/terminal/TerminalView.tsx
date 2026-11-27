@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import "@xterm/xterm/css/xterm.css";
 import styles from "./Terminal.module.css";
+import { t } from "../../../lib/i18n";
 
 export type TerminalStatus = "connecting" | "connected" | "exited" | "error";
 
@@ -67,8 +68,8 @@ export default function TerminalView({ visible, onStatus, onReady }: Props) {
       const data = res ? ((await res.json().catch(() => ({}))) as { url?: string; error?: string }) : {};
       if (disposed) return term.dispose();
       if (!res?.ok || !data.url) {
-        statusRef.current("error", data.error ?? "Terminal sunucusuna ulaşılamadı.");
-        term.writeln(`\x1b[31m${data.error ?? "Terminal sunucusuna ulaşılamadı."}\x1b[0m`);
+        statusRef.current("error", data.error ?? t("terminal.unreachable"));
+        term.writeln(`\x1b[31m${data.error ?? t("terminal.unreachable")}\x1b[0m`);
         cleanup = () => term.dispose();
         return;
       }
@@ -97,7 +98,7 @@ export default function TerminalView({ visible, onStatus, onReady }: Props) {
         readyRef.current?.(null);
         if (disposed) return;
         statusRef.current(e.code === 1000 ? "exited" : "error", e.reason || undefined);
-        term.writeln(`\r\n\x1b[90m[oturum kapandı${e.reason ? `: ${e.reason}` : ""}]\x1b[0m`);
+        term.writeln(`\r\n\x1b[90m[${t("terminal.sessionClosed")}${e.reason ? `: ${e.reason}` : ""}]\x1b[0m`);
       };
 
       const input = term.onData((d) => send({ type: "input", data: d }));

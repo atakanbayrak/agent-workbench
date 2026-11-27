@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Issue } from "../../../lib/types";
+import { t } from "../../../lib/i18n";
 
 export interface DraftStep {
   id: number;
@@ -24,7 +25,7 @@ async function requestSteps(issue: Issue, prompt: string): Promise<string[]> {
   const data = (await res.json().catch(() => ({}))) as { steps?: string[]; error?: string; code?: string };
   if (!res.ok || !data.steps) {
     const err: PlanError = {
-      message: data.error ?? "Adımlar oluşturulamadı.",
+      message: data.error ?? t("wizard.stepsError"),
       notConnected: data.code === "not_connected",
     };
     throw err;
@@ -71,7 +72,7 @@ export function useDraftSteps(
         setError(
           e && typeof e === "object" && "message" in e && "notConnected" in e
             ? (e as PlanError)
-            : { message: "Sunucuya ulaşılamadı.", notConnected: false },
+            : { message: t("common.serverUnreachable"), notConnected: false },
         );
         return false;
       } finally {
